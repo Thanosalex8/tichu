@@ -30,7 +30,7 @@
 ## M3 — Eval
 - [x] Eval set (βλ. `docs/EVAL.md`): 33 περιπτώσεις (παραλλαγές των EX, όχι αυτούσια), εγκρίθηκε 2026-11-17
 - [x] `npm run eval -- --model X`: συμφωνία, tokens, κόστος, λάθη (`--dry`, `--only`, `--rescore`)
-- [x] Τοπικός πάροχος Ollama (`COACH_PROVIDER=ollama`): πρώτο report με `qwen3:32b`, 55% action agreement (`evals/reports/`)
+- [x] Τοπικός πάροχος Ollama (`COACH_PROVIDER=ollama`): `qwen3:32b`: 55% action agreement χωρίς thinking, 81% με `OLLAMA_THINK=1` (αλλά ~87 δευτ. ανά case). Τα reports μένουν τοπικά στο `evals/reports/` (gitignored)
 - **Acceptance:** report για Opus και Sonnet. Το Opus έχει ≥ 90% συμφωνία, αλλιώς προτείνονται αλλαγές στα prompts ή στο playbook.
 - *(Εκκρεμεί: τα reports Opus και Sonnet, που χρειάζονται κλήσεις στο Anthropic API με κόστος. Περιμένει έγκριση.)*
 

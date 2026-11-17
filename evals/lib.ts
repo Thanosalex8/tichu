@@ -116,7 +116,6 @@ export function scoreCase(c: EvalCase, grade: Grade | null, schemaFirstTry: bool
   const gradingAgreement = scoreMatch && mistakeMatch;
   const scoreAgreement = scoreMatch;
   const mistakeAgreement = mistakeMatch;
-  const failed = actionAgreement === false || !gradingAgreement;
   return {
     actionAgreement,
     gradingAgreement,
@@ -125,7 +124,7 @@ export function scoreCase(c: EvalCase, grade: Grade | null, schemaFirstTry: bool
     citationRecall,
     coverageHonesty,
     schemaFirstTry,
-    possibleAmbiguity: failed && e.covered_by_playbook && citationRecall === 1 && coverageHonesty,
+    possibleAmbiguity: actionAgreement === false && citationRecall === 1 && coverageHonesty,
   };
 }
 

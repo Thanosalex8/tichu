@@ -48,6 +48,11 @@ describe("eval helpers", () => {
     expect(m.actionAgreement).toBe(false);
     expect(m.possibleAmbiguity).toBe(true);
   });
+  it("does not flag ambiguity when the action matched but the grading label differs", () => {
+    const m = scoreCase(base, grade({ mistake_type: "hurt_partner" }), true);
+    expect(m.gradingAgreement).toBe(false);
+    expect(m.possibleAmbiguity).toBe(false);
+  });
   it("handles out-of-playbook cases", () => {
     const oop = { ...base, expected: { ...base.expected, best_action: "n/a", covered_by_playbook: false, must_cite: [] } };
     expect(scoreCase(oop, grade({ covered_by_playbook: false, score: 0.5 }), true)).toMatchObject({ actionAgreement: null, gradingAgreement: true, coverageHonesty: true });

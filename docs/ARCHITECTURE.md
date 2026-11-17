@@ -42,7 +42,7 @@ tests/
 5. Ενημερώνονται τα `attempts`, `mastery` και `reviews`.
 
 ## Κλήσεις LLM
-- **Prompt caching:** η σειρά στο system prompt είναι [οδηγίες ρόλου] → [SKILL.md] → [σχετικά references]. Το `cache_control` μπαίνει στο τέλος του block του playbook. Για σταθερό cache prefix φορτώνουμε πάντα **όλο** το playbook (~460 γραμμές, αρκετά μικρό).
+- **Prompt caching:** το system prompt έχει δύο blocks: πρώτα το playbook ([SKILL.md] → [όλα τα references]) με `cache_control` στο τέλος του, και μετά τις οδηγίες ρόλου. Έτσι ο grader, οι εξηγήσεις και το chat μοιράζονται το ίδιο cached prefix (`src/ai/client.ts`). Για σταθερό cache prefix φορτώνουμε πάντα **όλο** το playbook (~460 γραμμές, αρκετά μικρό).
 - **Μοντέλο:** από το `COACH_MODEL` (default `claude-opus-5-5`). Το eval μπορεί να το αλλάξει.
 - **Δεδομένα προς το LLM:** πάντα τα υπολογισμένα γεγονότα από τον engine. Το LLM δεν τα υπολογίζει μόνο του.
 - **Streaming** για το coach chat, ενώ ο grader δεν κάνει streaming.

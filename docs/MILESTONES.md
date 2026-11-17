@@ -19,11 +19,12 @@
 - **Acceptance:** τα EX-01…EX-05 του playbook βγάζουν **ακριβώς** τους ίδιους αριθμούς και αποφάσεις σε tests. ✅ (playbook v1.2)
 
 ## M2 — Κάρτες και drills
-- [ ] SVG/CSS κάρτες και card picker
-- [ ] Τα EX-01…EX-14 ως handmade drills (JSON)
-- [ ] Σελίδα drill: κατάσταση, ερώτηση, απάντηση
-- [ ] Ντετερμινιστική βαθμολόγηση για GT/TC/HAND_EVAL και grader LLM για τα υπόλοιπα
-- [ ] Logging στο `llm_calls`
+- [x] SVG/CSS κάρτες και card picker
+- [x] Τα EX-01…EX-14 ως handmade drills (JSON)
+- [x] Σελίδα drill: κατάσταση, ερώτηση, απάντηση
+- [x] Ντετερμινιστική βαθμολόγηση για GT/TC/HAND_EVAL και grader LLM για τα υπόλοιπα
+- [x] Logging στο `llm_calls`
+- *(Εκκρεμεί: η δοκιμή με πραγματικό ANTHROPIC_API_KEY. Χωρίς key, τα GT/TC/HAND_EVAL δίνουν το αποτέλεσμα του κώδικα και τα υπόλοιπα drills δείχνουν μήνυμα ότι ο coach δεν είναι διαθέσιμος.)*
 - **Acceptance:** παίζω όλα τα 14 drills από browser και κινητό και παίρνω εξήγηση με IDs κανόνων.
 
 ## M3 — Eval

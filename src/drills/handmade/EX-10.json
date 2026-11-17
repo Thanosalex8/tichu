@@ -1,0 +1,61 @@
+{
+  "id": "EX-10",
+  "type": "play",
+  "tag": "PARTNER_SUPPORT",
+  "difficulty": 1,
+  "playbook_refs": [
+    "EX-10",
+    "FL-02",
+    "PT-04",
+    "PT-02"
+  ],
+  "context": "Ο partner δήλωσε Tichu και έκανε lead 9. Ο επόμενος αντίπαλος (αριστερός) έπαιξε J. Σειρά σου.",
+  "question": "Τι παίζεις;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "A",
+      "Q",
+      "5"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": "tichu",
+      "3": null
+    },
+    "cards_left": {
+      "0": 3,
+      "1": 7,
+      "2": 9,
+      "3": 6
+    },
+    "played": [],
+    "current_trick": {
+      "by": 3,
+      "combo": {
+        "type": "single",
+        "cards": [
+          "J"
+        ]
+      }
+    },
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "expected": {
+    "best_action": "single Q",
+    "acceptable_actions": [
+      "single A"
+    ],
+    "must_cite": [
+      "FL-02",
+      "PT-04"
+    ]
+  },
+  "source": "handmade"
+}

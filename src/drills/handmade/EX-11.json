@@ -1,0 +1,49 @@
+{
+  "id": "EX-11",
+  "type": "play",
+  "tag": "ENDGAME",
+  "difficulty": 1,
+  "playbook_refs": [
+    "EX-11",
+    "EG-02",
+    "SP-05"
+  ],
+  "context": "Σου μένουν DRG και 5 5. Έχεις το lead και έχεις δηλώσει Tichu. Δεν έχει εμφανιστεί κανένα bomb.",
+  "question": "Με τι κάνεις lead;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "DRG",
+      "5",
+      "5"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": "tichu",
+      "1": null,
+      "2": null,
+      "3": null
+    },
+    "cards_left": {
+      "0": 3,
+      "1": 6,
+      "2": 5,
+      "3": 7
+    },
+    "played": [],
+    "current_trick": null,
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "expected": {
+    "best_action": "single DRG",
+    "acceptable_actions": [],
+    "must_cite": [
+      "EG-02"
+    ]
+  },
+  "source": "handmade"
+}

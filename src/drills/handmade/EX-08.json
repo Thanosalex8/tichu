@@ -1,0 +1,50 @@
+{
+  "id": "EX-08",
+  "type": "dragon_gift",
+  "tag": "DRAGON_GIFT",
+  "difficulty": 1,
+  "playbook_refs": [
+    "EX-08",
+    "SP-05"
+  ],
+  "context": "Κέρδισες τη λεβάδα με DRG. Ο αριστερός αντίπαλος έχει 9 κάρτες, ο δεξιός 3. Κανείς δεν έχει δηλώσει.",
+  "question": "Σε ποιον αντίπαλο δίνεις τη λεβάδα;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "4",
+      "8",
+      "J",
+      "Q",
+      "Q"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": null,
+      "3": null
+    },
+    "cards_left": {
+      "0": 5,
+      "1": 3,
+      "2": 6,
+      "3": 9
+    },
+    "played": [],
+    "current_trick": null,
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "expected": {
+    "best_action": "αριστερός",
+    "acceptable_actions": [],
+    "must_cite": [
+      "SP-05"
+    ]
+  },
+  "source": "handmade"
+}

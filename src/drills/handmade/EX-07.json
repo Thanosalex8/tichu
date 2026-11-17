@@ -1,0 +1,65 @@
+{
+  "id": "EX-07",
+  "type": "wish",
+  "tag": "WISH",
+  "difficulty": 1,
+  "playbook_refs": [
+    "EX-07",
+    "WI-02",
+    "WI-03"
+  ],
+  "context": "Στην ανταλλαγή έδωσες 7 στον αριστερό αντίπαλο, που έχει δηλώσει Tichu, και K στον partner. Παίζεις MJ ως πρώτο lead.",
+  "question": "Ποιο wish ζητάς;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "MJ",
+      "2",
+      "3",
+      "5",
+      "6",
+      "8",
+      "9",
+      "T",
+      "J",
+      "Q",
+      "A",
+      "A",
+      "4",
+      "4"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": null,
+      "3": "tichu"
+    },
+    "cards_left": {
+      "0": 14,
+      "1": 14,
+      "2": 14,
+      "3": 14
+    },
+    "played": [],
+    "current_trick": null,
+    "passed": {
+      "left": "7",
+      "partner": "K",
+      "right": "2"
+    },
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "expected": {
+    "best_action": "wish 7",
+    "acceptable_actions": [],
+    "must_cite": [
+      "WI-02",
+      "WI-03"
+    ]
+  },
+  "source": "handmade"
+}

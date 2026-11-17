@@ -1,0 +1,58 @@
+{
+  "id": "EX-14",
+  "type": "play",
+  "tag": "ENDGAME",
+  "difficulty": 2,
+  "playbook_refs": [
+    "EX-14",
+    "CC-03",
+    "EG-02",
+    "EG-03"
+  ],
+  "context": "Ο partner βγήκε πρώτος. Σου μένουν A και 3 4 5 6 7. DRG και PHX έχουν παιχτεί, κανένα bomb δεν έχει φανεί. Έχεις το lead.",
+  "question": "Με τι κάνεις lead;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "A",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": null,
+      "3": null
+    },
+    "cards_left": {
+      "0": 6,
+      "1": 5,
+      "2": 0,
+      "3": 7
+    },
+    "played": [
+      "DRG",
+      "PHX"
+    ],
+    "current_trick": null,
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "expected": {
+    "best_action": "single A",
+    "acceptable_actions": [],
+    "must_cite": [
+      "CC-03",
+      "EG-02",
+      "EG-03"
+    ]
+  },
+  "source": "handmade"
+}

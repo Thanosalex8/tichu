@@ -1,0 +1,53 @@
+{
+  "id": "EX-13",
+  "type": "play",
+  "tag": "DEFENSE",
+  "difficulty": 1,
+  "playbook_refs": [
+    "EX-13",
+    "LD-04",
+    "DF-03"
+  ],
+  "context": "Ο αριστερός αντίπαλος δήλωσε Tichu και έχει πάει pass δύο φορές σε pairs. Έχεις το lead.",
+  "question": "Με τι κάνεις lead;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "3",
+      "3",
+      "7",
+      "7",
+      "Q",
+      "K"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": null,
+      "3": "tichu"
+    },
+    "cards_left": {
+      "0": 6,
+      "1": 8,
+      "2": 7,
+      "3": 5
+    },
+    "played": [],
+    "current_trick": null,
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "expected": {
+    "best_action": "pair 3 3",
+    "acceptable_actions": [],
+    "must_cite": [
+      "LD-04",
+      "DF-03"
+    ]
+  },
+  "source": "handmade"
+}

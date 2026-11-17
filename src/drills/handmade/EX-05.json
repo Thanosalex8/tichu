@@ -1,0 +1,48 @@
+{
+  "id": "EX-05",
+  "type": "tichu",
+  "tag": "TICHU_CALL",
+  "difficulty": 2,
+  "playbook_refs": [
+    "EX-05",
+    "HE-09",
+    "TC-03"
+  ],
+  "context": "Έχεις τις 14 κάρτες σου μετά την ανταλλαγή. Σκορ ισόπαλο, κανείς δεν έχει δηλώσει.",
+  "question": "Δηλώνεις Tichu;",
+  "state": {
+    "phase": "tichu",
+    "hand": [
+      "DRG",
+      "PHX",
+      "A",
+      "A",
+      "K",
+      "K",
+      "Q",
+      "J",
+      "T",
+      "9",
+      "8",
+      "4",
+      "4",
+      "MJ"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": null,
+      "3": null
+    },
+    "cards_left": null,
+    "played": [],
+    "current_trick": null,
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "source": "handmade"
+}

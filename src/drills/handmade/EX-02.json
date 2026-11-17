@@ -1,0 +1,41 @@
+{
+  "id": "EX-02",
+  "type": "grand_tichu",
+  "tag": "GT_CALL",
+  "difficulty": 1,
+  "playbook_refs": [
+    "EX-02",
+    "GT-03"
+  ],
+  "context": "Έχεις δει τις 8 πρώτες κάρτες. Σκορ ισόπαλο, κανείς δεν έχει δηλώσει.",
+  "question": "Δηλώνεις Grand Tichu;",
+  "state": {
+    "phase": "grand_tichu",
+    "hand": [
+      "A",
+      "A",
+      "K",
+      "Q",
+      "8",
+      "6",
+      "5",
+      "2"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": null,
+      "3": null
+    },
+    "cards_left": null,
+    "played": [],
+    "current_trick": null,
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "source": "handmade"
+}

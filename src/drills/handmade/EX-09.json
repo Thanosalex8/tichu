@@ -1,0 +1,66 @@
+{
+  "id": "EX-09",
+  "type": "play",
+  "tag": "BOMBS",
+  "difficulty": 1,
+  "playbook_refs": [
+    "EX-09",
+    "BM-02",
+    "DF-04"
+  ],
+  "context": "Ο δεξιός αντίπαλος δήλωσε Tichu, του μένουν 4 κάρτες και έπαιξε K. Ο partner και ο αριστερός πήγαν pass. Αποφασίζεις τελευταίος.",
+  "question": "Τι παίζεις;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "6",
+      "6",
+      "6",
+      "6",
+      "2",
+      "3",
+      "8",
+      "9",
+      "T",
+      "J",
+      "Q"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": "tichu",
+      "2": null,
+      "3": null
+    },
+    "cards_left": {
+      "0": 11,
+      "1": 4,
+      "2": 8,
+      "3": 9
+    },
+    "played": [],
+    "current_trick": {
+      "by": 1,
+      "combo": {
+        "type": "single",
+        "cards": [
+          "K"
+        ]
+      }
+    },
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "expected": {
+    "best_action": "bomb 6 6 6 6",
+    "acceptable_actions": [],
+    "must_cite": [
+      "BM-02",
+      "DF-04"
+    ]
+  },
+  "source": "handmade"
+}

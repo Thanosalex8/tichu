@@ -1,0 +1,50 @@
+{
+  "id": "EX-12",
+  "type": "play",
+  "tag": "SPECIAL_CARDS",
+  "difficulty": 1,
+  "playbook_refs": [
+    "EX-12",
+    "R-21",
+    "SP-02"
+  ],
+  "context": "Ο partner έχει βγει. Σου μένουν DOG 8 8 J και έχεις το lead.",
+  "question": "Με τι κάνεις lead;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "DOG",
+      "8",
+      "8",
+      "J"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": null,
+      "3": null
+    },
+    "cards_left": {
+      "0": 4,
+      "1": 5,
+      "2": 0,
+      "3": 6
+    },
+    "played": [],
+    "current_trick": null,
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "expected": {
+    "best_action": "pair 8 8",
+    "acceptable_actions": [],
+    "must_cite": [
+      "SP-02"
+    ]
+  },
+  "source": "handmade"
+}

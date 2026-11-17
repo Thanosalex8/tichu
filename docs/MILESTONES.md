@@ -11,11 +11,12 @@
 - **Acceptance:** `npm run dev` και `npm test` περνούν.
 
 ## M1 — Rules engine
-- [ ] `cards.ts`: 56 κάρτες, parsing και εμφάνιση συμβολισμού
-- [ ] `combos.ts`: όλοι οι συνδυασμοί R-10…R-14, Phoenix ως wild (R-22), MJ σε straight
-- [ ] `legal.ts`: νόμιμες κινήσεις, bombs εκτός σειράς, DOG, wish (R-20, ρυθμίσιμο το house rule για bombs)
-- [ ] `scoring.ts`: σκορ γύρου (R-25…R-34)
-- [ ] `evaluate.ts` και `decisions.ts`: S/C/W/M/P και αποφάσεις GT/TC
+- [x] `cards.ts`: 56 κάρτες, parsing και εμφάνιση συμβολισμού
+- [x] `combos.ts`: όλοι οι συνδυασμοί R-10…R-14, Phoenix ως wild (R-22), MJ σε straight
+- [x] `legal.ts`: νόμιμες κινήσεις, bombs εκτός σειράς, DOG, wish (R-20, ρυθμίσιμο το house rule για bombs)
+- [x] `scoring.ts`: σκορ γύρου (R-25…R-34)
+- [x] `evaluate.ts` και `decisions.ts`: S/C/W/M/P και αποφάσεις GT/TC
+- *(Εκκρεμεί: το EX-05 του playbook γράφει M = 2, ενώ ο κώδικας βρίσκει M = 2.5. Περιμένει έγκριση η διόρθωση του playbook.)*
 - **Acceptance:** τα EX-01…EX-05 του playbook βγάζουν **ακριβώς** τους ίδιους αριθμούς και αποφάσεις σε tests.
 
 ## M2 — Κάρτες και drills

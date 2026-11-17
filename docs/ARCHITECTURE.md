@@ -25,7 +25,7 @@ src/
   ai/
     playbook.ts               φόρτωση .md και επιλογή αρχείων ανά tag
     prompts.ts                χτίσιμο prompts από το docs/COACH-PROMPTS.md
-    client.ts                 Anthropic client, caching, logging κόστους
+    client.ts                 Anthropic client (και τοπικός πάροχος Ollama), caching, logging κόστους
     grader.ts                 βαθμολόγηση και validation με το CO-05
     coach.ts                  εξηγήσεις και chat
   db/                         schema και queries
@@ -44,5 +44,6 @@ tests/
 ## Κλήσεις LLM
 - **Prompt caching:** το system prompt έχει δύο blocks: πρώτα το playbook ([SKILL.md] → [όλα τα references]) με `cache_control` στο τέλος του, και μετά τις οδηγίες ρόλου. Έτσι ο grader, οι εξηγήσεις και το chat μοιράζονται το ίδιο cached prefix (`src/ai/client.ts`). Για σταθερό cache prefix φορτώνουμε πάντα **όλο** το playbook (~460 γραμμές, αρκετά μικρό).
 - **Μοντέλο:** από το `COACH_MODEL` (default `claude-opus-5-5`). Το eval μπορεί να το αλλάξει.
+- **Τοπικός πάροχος (Ollama):** με `COACH_PROVIDER=ollama` ο coach τρέχει τοπικά (default `COACH_MODEL=qwen3:32b`, κόστος 0). Προαιρετικά: `OLLAMA_HOST`, `OLLAMA_NUM_CTX` (default 40960, πρέπει να χωρά ολόκληρο το playbook), `OLLAMA_THINK=1`. Δεν υπάρχει prompt caching στον τοπικό πάροχο.
 - **Δεδομένα προς το LLM:** πάντα τα υπολογισμένα γεγονότα από τον engine. Το LLM δεν τα υπολογίζει μόνο του.
 - **Streaming** για το coach chat, ενώ ο grader δεν κάνει streaming.

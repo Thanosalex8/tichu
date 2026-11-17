@@ -16,8 +16,7 @@
 - [x] `legal.ts`: νόμιμες κινήσεις, bombs εκτός σειράς, DOG, wish (R-20, ρυθμίσιμο το house rule για bombs)
 - [x] `scoring.ts`: σκορ γύρου (R-25…R-34)
 - [x] `evaluate.ts` και `decisions.ts`: S/C/W/M/P και αποφάσεις GT/TC
-- *(Εκκρεμεί: το EX-05 του playbook γράφει M = 2, ενώ ο κώδικας βρίσκει M = 2.5. Περιμένει έγκριση η διόρθωση του playbook.)*
-- **Acceptance:** τα EX-01…EX-05 του playbook βγάζουν **ακριβώς** τους ίδιους αριθμούς και αποφάσεις σε tests.
+- **Acceptance:** τα EX-01…EX-05 του playbook βγάζουν **ακριβώς** τους ίδιους αριθμούς και αποφάσεις σε tests. ✅ (playbook v1.2)
 
 ## M2 — Κάρτες και drills
 - [ ] SVG/CSS κάρτες και card picker

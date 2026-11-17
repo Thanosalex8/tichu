@@ -28,8 +28,10 @@
 
 ### EX-05 · TICHU_CALL
 14 κάρτες: `DRG PHX A A K K Q J T 9 8 4 4 MJ`.
-- Ομαδοποίηση με PHX single: straight `8 9 T J Q K A` (0.5), A (1, DRG στο χέρι), K, `44`, MJ, DRG (1), PHX (0.5) → S = 7, C = 3, control sets 4, W = 3 → με MJ 2. M = 3 − 1 = **2**.
-- **Απόφαση: Tichu.** (HE-09, TC-03)
+- Ομαδοποίηση Α, PHX single: straight `8 9 T J Q K A` (0.5), A (1, DRG στο χέρι), K, `44`, MJ, DRG (1), PHX (0.5) → S = 7, C = 3, control sets 4, W = 3 → με MJ 2. M = 3 − 1 = **2**.
+- Ομαδοποίηση Β, PHX σε triple: triple `K K PHX` (0.5, triple ≥ Q), A (1), A (1), straight `8 9 T J Q`, `44`, MJ, DRG (1) → S = 7, C = 3.5, control sets 4, W = 3 → με MJ 2. M = 3.5 − 1 = **2.5**.
+- Κρατάμε M = 2.5 (HE-09). **Απόφαση: Tichu.** (HE-02, HE-09, TC-03)
+- Δίδαγμα: το PHX δεν είναι πάντα καλύτερο ως single. Εδώ, κάνοντας triple K, αφήνει και τους δύο A ελεύθερους ως controls.
 
 ### EX-06 · PASSING
 Ο partner δήλωσε Grand Tichu. Το χέρι σου: `DRG K Q J 9 9 8 7 7 4 4 3 2 DOG`.

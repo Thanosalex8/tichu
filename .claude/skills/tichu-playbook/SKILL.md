@@ -1,7 +1,7 @@
 ---
 name: tichu-playbook
 description: Playbook στρατηγικής Tichu για AI coach. Χρησιμοποίησέ το για αξιολόγηση χεριού, Grand Tichu/Tichu calls, πάσα, wish, παιχνίδι, άμυνα, bombs, endgame και για βαθμολόγηση ασκήσεων εκπαίδευσης.
-version: 1.1
+version: 1.2
 ---
 
 # Tichu Playbook (για AI coach)

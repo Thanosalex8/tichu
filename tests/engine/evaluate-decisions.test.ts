@@ -21,10 +21,7 @@ describe("hand evaluation (HE-*)", () => {
     expect(e.groups.find((g) => g.type === "stairs")?.cards).toHaveLength(4);
   });
 
-  it("EX-05: triple K with PHX and two A singles, M = 2.5", () => {
-    // The playbook's own grouping (7-card straight, PHX single) gives M = 2; the search finds
-    // a better one under HE-03/HE-09: KK+PHX triple (0.5), A and A singles (1 each, DRG in hand),
-    // straight 8-Q, 44, MJ, DRG. Decision is the same (Tichu).
+  it("EX-05: grouping Β, triple K with PHX and two A singles, M = 2.5", () => {
     const e = evaluateHand(parseHand("DRG PHX A A K K Q J T 9 8 4 4 MJ"));
     expect(e).toMatchObject({ S: 7, C: 3.5, controlSets: 4, Wraw: 3, W: 2, M: 2.5, mjFirstLead: true });
     expect(e.groups.find((g) => g.type === "triple")).toMatchObject({ rank: 13, phoenixAs: 13 });

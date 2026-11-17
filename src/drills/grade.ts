@@ -125,9 +125,25 @@ function describeAnswer(d: PreparedDrill, raw: unknown): { answer: unknown; user
 const isDeterministic = (d: PreparedDrill) =>
   d.type === "grand_tichu" || d.type === "tichu" || d.type === "hand_eval";
 
-/** State as the LLM sees it: legal moves as labels (docs/SPEC.md state_json). */
-function stateForLlm(d: PreparedDrill) {
-  return d.legalMoves.length > 0 ? { ...d.state, legal_moves: d.legalMoves.map((m) => m.label) } : d.state;
+/** Seat legend sent with every state (seats in state_json are numbers). */
+export const SEAT_LEGEND = {
+  "0": "εσύ (ο μαθητής)",
+  "1": "δεξιός αντίπαλος (παίζει μετά από σένα)",
+  "2": "partner",
+  "3": "αριστερός αντίπαλος (παίζει πριν από σένα)",
+} as const;
+
+/**
+ * State as the LLM sees it (docs/SPEC.md state_json): the situation text, which seat is which,
+ * and the legal moves as labels.
+ */
+export function stateForLlm(d: PreparedDrill) {
+  return {
+    situation: d.context,
+    seats: SEAT_LEGEND,
+    ...d.state,
+    ...(d.legalMoves.length > 0 ? { legal_moves: d.legalMoves.map((m) => m.label) } : {}),
+  };
 }
 
 export async function gradeAnswer(
@@ -139,7 +155,7 @@ export async function gradeAnswer(
     const { grade, fallback } = engineGrade(d, raw);
     const exp = await explain(deps.llm, {
       tag: d.tag,
-      state: d.state,
+      state: stateForLlm(d),
       computed: d.computed,
       question: d.question,
       answer: raw,

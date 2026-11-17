@@ -203,3 +203,30 @@ describe("LLM client", () => {
     expect(rows[0].costUsd).toBeCloseTo(costUsd("claude-opus-5-5", { input: 100, cacheWrite: 20000, cacheRead: 0, output: 300 })!);
   });
 });
+
+describe("what the LLM sees", () => {
+  it("every LLM-graded drill sends the situation and the seat legend", async () => {
+    for (const d of loadDrills().filter((x) => !["grand_tichu", "tichu", "hand_eval"].includes(x.type))) {
+      const { llm, requests } = fakeLlm([new Error("stop")]);
+      const answers: Record<string, unknown> = {
+        passing: { left: 0, partner: 1, right: 2 },
+        wish: { wish: 7 },
+        play: { move: 0 },
+        dragon_gift: { to: "left" },
+      };
+      await expect(gradeAnswer(d, answers[d.type], { llm, level: "beginner" })).rejects.toThrow();
+      expect(requests[0].user).toContain(JSON.stringify(d.context));
+      expect(requests[0].user).toContain("αριστερός αντίπαλος");
+      expect(requests[0].user).toContain("δεξιός αντίπαλος");
+    }
+  });
+
+  it("does not retry when the API key is missing", async () => {
+    const noKey = Object.assign(new Error("no key"), { name: "NoApiKeyError" });
+    const { llm, requests } = fakeLlm([noKey, grade({})]);
+    await expect(gradeAnswer(drill("EX-12"), { move: 0 }, { llm, level: "beginner" })).rejects.toMatchObject({
+      kind: "no_key",
+    });
+    expect(requests).toHaveLength(1);
+  });
+});

@@ -1,9 +1,28 @@
 // LLM grader for drills without a deterministic answer (COACH-PROMPTS.md §1, CO-05).
+import Anthropic from "@anthropic-ai/sdk";
 import type { Llm } from "./client";
 import { type Grade, gradeSchema } from "./grade-schema";
 import { graderSystem, graderUser, type Level } from "./prompts";
 
-export class GraderUnavailableError extends Error {}
+export type GraderFailure = "no_key" | "auth" | "bad_request" | "invalid_reply" | "other";
+
+export class GraderUnavailableError extends Error {
+  name = "GraderUnavailableError";
+  constructor(
+    message: string,
+    readonly kind: GraderFailure,
+  ) {
+    super(message);
+  }
+}
+
+/** Errors that a retry cannot fix. */
+function failureKind(e: unknown): GraderFailure | null {
+  if (e instanceof Error && e.name === "NoApiKeyError") return "no_key";
+  if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) return "auth";
+  if (e instanceof Anthropic.BadRequestError || e instanceof Anthropic.NotFoundError) return "bad_request";
+  return null;
+}
 
 export interface GraderInput {
   tag: string;
@@ -36,6 +55,7 @@ export function normalizeGrade(g: Grade): Grade {
 export async function gradeWithLlm(llm: Llm, input: GraderInput): Promise<{ grade: Grade; model: string }> {
   const user = graderUser(input);
   let lastError = "";
+  let kind: GraderFailure = "invalid_reply";
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const res = await llm({
@@ -57,10 +77,12 @@ export async function gradeWithLlm(llm: Llm, input: GraderInput): Promise<{ grad
       return { grade: normalizeGrade(parsed.data), model: res.model };
     } catch (e) {
       lastError = e instanceof Error ? e.message : String(e);
-      if (e instanceof Error && e.name === "NoApiKeyError") break;
+      const fatal = failureKind(e);
+      kind = fatal ?? "other";
+      if (fatal) break;
     }
   }
-  throw new GraderUnavailableError(lastError);
+  throw new GraderUnavailableError(lastError, kind);
 }
 
 function safeJson(text: string): unknown {

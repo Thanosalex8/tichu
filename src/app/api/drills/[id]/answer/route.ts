@@ -59,15 +59,15 @@ export async function POST(req: NextRequest, ctx: RouteContext<"/api/drills/[id]
   } catch (e) {
     if (e instanceof AnswerError) return Response.json({ error: e.message }, { status: 400 });
     if (e instanceof GraderUnavailableError) {
-      const noKey = e.message.includes("ANTHROPIC_API_KEY");
-      return Response.json(
-        {
-          error: noKey
-            ? "Ο coach δεν είναι διαθέσιμος: λείπει το ANTHROPIC_API_KEY στο .env.local."
-            : "Ο coach δεν απάντησε σωστά. Δοκίμασε ξανά σε λίγο.",
-        },
-        { status: 503 },
-      );
+      console.error(`[answer] grader unavailable (${e.kind}):`, e.message);
+      const messages: Record<typeof e.kind, string> = {
+        no_key: "Ο coach δεν είναι διαθέσιμος: λείπει το ANTHROPIC_API_KEY στο .env.local.",
+        auth: "Ο coach δεν είναι διαθέσιμος: το API key δεν έγινε δεκτό.",
+        bad_request: "Ο coach δεν είναι διαθέσιμος: το αίτημα προς το API απορρίφθηκε (δες το log του server).",
+        invalid_reply: "Ο coach δεν έδωσε έγκυρη βαθμολογία. Δοκίμασε ξανά.",
+        other: "Ο coach δεν απάντησε. Δοκίμασε ξανά σε λίγο.",
+      };
+      return Response.json({ error: messages[e.kind] }, { status: 503 });
     }
     console.error("[answer] unexpected error", e);
     return Response.json({ error: "Κάτι πήγε στραβά στη βαθμολόγηση." }, { status: 500 });

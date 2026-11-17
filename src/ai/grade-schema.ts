@@ -16,7 +16,8 @@ export const MISTAKE_TYPES = [
 
 export const gradeSchema = z.object({
   correct: z.boolean(),
-  score: z.number().min(0).max(1),
+  // No min/max here: structured outputs keep the schema simple; normalizeGrade() clamps the score.
+  score: z.number(),
   user_action: z.string(),
   best_action: z.string(),
   acceptable_actions: z.array(z.string()),

@@ -1,0 +1,49 @@
+# Tichu 101 — Milestones
+
+Κάθε milestone τελειώνει με: πράσινα tests, app που τρέχει, δοκιμή της ροής, ενημέρωση των checkboxes και commit.
+
+## M0 — Στήσιμο
+- [x] Next.js + TypeScript + Tailwind + Vitest + Drizzle/SQLite
+- [x] `.env.local` (ANTHROPIC_API_KEY, COACH_MODEL) και `.gitignore`
+- [x] Αρχική σελίδα «Tichu 101» που τρέχει
+- [x] Προεπιλεγμένος τοπικός χρήστης (id 1) που δημιουργείται αυτόματα στη βάση
+- [x] Test που ελέγχει ότι το playbook υπάρχει στο `.claude/skills/tichu-playbook/`
+- **Acceptance:** `npm run dev` και `npm test` περνούν.
+
+## M1 — Rules engine
+- [ ] `cards.ts`: 56 κάρτες, parsing και εμφάνιση συμβολισμού
+- [ ] `combos.ts`: όλοι οι συνδυασμοί R-10…R-14, Phoenix ως wild (R-22), MJ σε straight
+- [ ] `legal.ts`: νόμιμες κινήσεις, bombs εκτός σειράς, DOG, wish (R-20, ρυθμίσιμο το house rule για bombs)
+- [ ] `scoring.ts`: σκορ γύρου (R-25…R-34)
+- [ ] `evaluate.ts` και `decisions.ts`: S/C/W/M/P και αποφάσεις GT/TC
+- **Acceptance:** τα EX-01…EX-05 του playbook βγάζουν **ακριβώς** τους ίδιους αριθμούς και αποφάσεις σε tests.
+
+## M2 — Κάρτες και drills
+- [ ] SVG/CSS κάρτες και card picker
+- [ ] Τα EX-01…EX-14 ως handmade drills (JSON)
+- [ ] Σελίδα drill: κατάσταση, ερώτηση, απάντηση
+- [ ] Ντετερμινιστική βαθμολόγηση για GT/TC/HAND_EVAL και grader LLM για τα υπόλοιπα
+- [ ] Logging στο `llm_calls`
+- **Acceptance:** παίζω όλα τα 14 drills από browser και κινητό και παίρνω εξήγηση με IDs κανόνων.
+
+## M3 — Eval
+- [ ] Eval set (βλ. `docs/EVAL.md`) με 25+ περιπτώσεις, για τις οποίες ζητάς έγκριση πριν προχωρήσεις
+- [ ] `npm run eval -- --model X`: συμφωνία, tokens, κόστος, λάθη
+- **Acceptance:** report για Opus και Sonnet. Το Opus έχει ≥ 90% συμφωνία, αλλιώς προτείνονται αλλαγές στα prompts ή στο playbook.
+
+## M4 — Προσωποποίηση
+- [ ] Placement (10 σενάρια) και επίπεδο χρήστη
+- [ ] Mastery ανά tag, selector (60/25/15), spaced repetition 1/3/7 ημερών
+- [ ] Γεννήτρια τυχαίων χεριών για GT/TC/HAND_EVAL
+- [ ] Dashboard προόδου
+- **Acceptance:** μετά από 3 λάθη σε ένα tag, το επόμενο session το προτιμά.
+
+## M5 — Coach chat και hand review
+- [ ] Hand review με υπολογισμούς και εξήγηση
+- [ ] Coach chat με streaming και προφίλ χρήστη
+- **Acceptance:** ερώτηση εκτός playbook απαντιέται με τη σωστή επισήμανση.
+
+## M6 — Polish
+- [ ] Onboarding, άδειες καταστάσεις, χειρισμός σφαλμάτων API
+- [ ] Ρυθμίσεις: μοντέλο, house rules, σύμβαση μονός/ζυγός (PS-05)
+- [ ] Έλεγχος σε κινητό

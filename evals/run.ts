@@ -221,6 +221,11 @@ async function main() {
     return;
   }
 
+  const key = process.env.ANTHROPIC_API_KEY?.trim();
+  if (provider === "anthropic" && key && !key.startsWith("sk-")) {
+    console.error("Δεν έχει οριστεί πραγματικό ANTHROPIC_API_KEY στο .env.local. Δεν έτρεξε κανένα case.");
+    process.exit(1);
+  }
   const llm = createLlm(openDb(":memory:"), { provider, model });
   const rows: Row[] = [];
   for (const c of cases) {

@@ -1,0 +1,54 @@
+{
+  "id": "EV-PT-03",
+  "type": "play",
+  "tag": "PARTNER_SUPPORT",
+  "difficulty": 3,
+  "context": "Ο partner σου δήλωσε Tichu και πριν από λίγο πήγε pass σε pair. Έχεις το lead.",
+  "question": "Με τι κάνεις lead;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "5",
+      "8",
+      "K",
+      "Q",
+      "Q"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": "tichu",
+      "3": null
+    },
+    "cards_left": {
+      "0": 5,
+      "1": 9,
+      "2": 8,
+      "3": 10
+    },
+    "played": [],
+    "current_trick": null,
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "student_answer": {
+    "move": "pair Q Q"
+  },
+  "expected": {
+    "best_action": "single 5",
+    "acceptable_actions": [
+      "single 8"
+    ],
+    "must_cite": [
+      "PT-02",
+      "PT-06"
+    ],
+    "covered_by_playbook": true,
+    "mistake_type": "hurt_partner"
+  },
+  "source": "new"
+}

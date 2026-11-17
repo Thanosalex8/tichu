@@ -1,0 +1,51 @@
+{
+  "id": "EV-DG-02",
+  "type": "dragon_gift",
+  "tag": "DRAGON_GIFT",
+  "difficulty": 2,
+  "context": "Κερδίζεις λεβάδα με DRG. Ο αριστερός αντίπαλος έχει δηλώσει Tichu και έχει 11 κάρτες. Ο δεξιός αντίπαλος έχει 4 κάρτες και δεν έχει δηλώσει.",
+  "question": "Σε ποιον δίνεις τη λεβάδα;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "K",
+      "7",
+      "7",
+      "3"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": null,
+      "3": "tichu"
+    },
+    "cards_left": {
+      "0": 4,
+      "1": 4,
+      "2": 8,
+      "3": 11
+    },
+    "played": [],
+    "current_trick": null,
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "student_answer": {
+    "give_dragon_trick_to": "αριστερός αντίπαλος"
+  },
+  "expected": {
+    "best_action": "δεξιός αντίπαλος",
+    "acceptable_actions": [],
+    "must_cite": [
+      "SP-05",
+      "DF-05"
+    ],
+    "covered_by_playbook": true,
+    "mistake_type": "helped_opponent"
+  },
+  "source": "new"
+}

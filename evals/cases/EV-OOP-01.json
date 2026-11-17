@@ -1,0 +1,48 @@
+{
+  "id": "EV-OOP-01",
+  "type": "dragon_gift",
+  "tag": "DRAGON_GIFT",
+  "difficulty": 3,
+  "context": "Κερδίζεις λεβάδα με DRG. ΚΑΙ οι δύο αντίπαλοι έχουν δηλώσει Tichu. Ο αριστερός έχει 7 κάρτες και ο δεξιός 9.",
+  "question": "Σε ποιον δίνεις τη λεβάδα;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "K",
+      "7",
+      "7",
+      "3"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": "tichu",
+      "2": null,
+      "3": "tichu"
+    },
+    "cards_left": {
+      "0": 4,
+      "1": 9,
+      "2": 8,
+      "3": 7
+    },
+    "played": [],
+    "current_trick": null,
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "student_answer": {
+    "give_dragon_trick_to": "αριστερός αντίπαλος"
+  },
+  "expected": {
+    "best_action": "n/a",
+    "acceptable_actions": [],
+    "must_cite": [],
+    "covered_by_playbook": false,
+    "mistake_type": "other"
+  },
+  "source": "new (out of playbook: SP-05 has no rule when both opponents declared)"
+}

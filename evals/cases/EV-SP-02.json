@@ -1,0 +1,59 @@
+{
+  "id": "EV-SP-02",
+  "type": "play",
+  "tag": "SPECIAL_CARDS",
+  "difficulty": 2,
+  "context": "Ο αριστερός αντίπαλος έπαιξε A. Έχεις στο χέρι σου το DRG. Κανείς δεν έχει δηλώσει.",
+  "question": "Τι παίζεις;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "PHX",
+      "DRG",
+      "3",
+      "5"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": null,
+      "3": null
+    },
+    "cards_left": {
+      "0": 4,
+      "1": 6,
+      "2": 7,
+      "3": 6
+    },
+    "played": [],
+    "current_trick": {
+      "by": 3,
+      "combo": {
+        "type": "single",
+        "cards": [
+          "A"
+        ]
+      }
+    },
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "student_answer": {
+    "move": "single DRG"
+  },
+  "expected": {
+    "best_action": "single PHX",
+    "acceptable_actions": [],
+    "must_cite": [
+      "SP-03",
+      "SP-04"
+    ],
+    "covered_by_playbook": true,
+    "mistake_type": "wasted_control"
+  },
+  "source": "new"
+}

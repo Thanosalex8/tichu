@@ -1,0 +1,63 @@
+{
+  "id": "EV-BM-03",
+  "type": "play",
+  "tag": "BOMBS",
+  "difficulty": 2,
+  "context": "Ο αριστερός αντίπαλος έκανε lead pair 8. Κανείς δεν έχει δηλώσει και έχει 9 κάρτες.",
+  "question": "Τι παίζεις;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "J",
+      "J",
+      "J",
+      "J",
+      "9",
+      "9",
+      "4"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": null,
+      "3": null
+    },
+    "cards_left": {
+      "0": 7,
+      "1": 9,
+      "2": 8,
+      "3": 9
+    },
+    "played": [],
+    "current_trick": {
+      "by": 3,
+      "combo": {
+        "type": "pair",
+        "cards": [
+          "8",
+          "8"
+        ]
+      }
+    },
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "student_answer": {
+    "move": "bomb J J J J"
+  },
+  "expected": {
+    "best_action": "pair 9 9",
+    "acceptable_actions": [],
+    "must_cite": [
+      "BM-01",
+      "FL-02"
+    ],
+    "covered_by_playbook": true,
+    "mistake_type": "wasted_control"
+  },
+  "source": "new"
+}

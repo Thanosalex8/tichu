@@ -1,0 +1,62 @@
+{
+  "id": "EV-OOP-02",
+  "type": "play",
+  "tag": "BOMBS",
+  "difficulty": 3,
+  "context": "Ο αριστερός αντίπαλος δήλωσε Tichu, έχει 3 κάρτες και έπαιξε K. Έχεις δύο bombs. Σειρά σου.",
+  "question": "Με ποιο bomb απαντάς;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "4",
+      "4",
+      "4",
+      "4",
+      "9",
+      "9",
+      "9",
+      "9",
+      "Q",
+      "2"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": null,
+      "3": "tichu"
+    },
+    "cards_left": {
+      "0": 10,
+      "1": 6,
+      "2": 5,
+      "3": 3
+    },
+    "played": [],
+    "current_trick": {
+      "by": 3,
+      "combo": {
+        "type": "single",
+        "cards": [
+          "K"
+        ]
+      }
+    },
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "student_answer": {
+    "move": "bomb 9 9 9 9"
+  },
+  "expected": {
+    "best_action": "n/a",
+    "acceptable_actions": [],
+    "must_cite": [],
+    "covered_by_playbook": false,
+    "mistake_type": "other"
+  },
+  "source": "new (out of playbook: no rule for choosing between two bombs)"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "EV-DF-03",
+  "type": "play",
+  "tag": "DEFENSE",
+  "difficulty": 3,
+  "context": "Ο αριστερός αντίπαλος δήλωσε Tichu. Ο partner σου έχει δείξει ότι είναι αδύναμος (πήγε pass σε όλες τις λεβάδες και έχει ακόμα 11 κάρτες). Έχεις το lead.",
+  "question": "Με τι κάνεις lead;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "DOG",
+      "6",
+      "6",
+      "J"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": null,
+      "3": "tichu"
+    },
+    "cards_left": {
+      "0": 4,
+      "1": 9,
+      "2": 11,
+      "3": 9
+    },
+    "played": [],
+    "current_trick": null,
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "student_answer": {
+    "move": "dog DOG"
+  },
+  "expected": {
+    "best_action": "pair 6 6",
+    "acceptable_actions": [
+      "single J"
+    ],
+    "must_cite": [
+      "DF-06"
+    ],
+    "covered_by_playbook": true,
+    "mistake_type": "other"
+  },
+  "source": "new (DF-06, heuristic)"
+}

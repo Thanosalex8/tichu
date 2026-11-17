@@ -1,0 +1,51 @@
+{
+  "id": "EV-SP-01",
+  "type": "play",
+  "tag": "SPECIAL_CARDS",
+  "difficulty": 2,
+  "context": "Ο partner σου έχει ήδη βγει. Σου μένουν DOG, 9 9 και K και έχεις το lead.",
+  "question": "Με τι κάνεις lead;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "DOG",
+      "9",
+      "9",
+      "K"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": null,
+      "3": null
+    },
+    "cards_left": {
+      "0": 4,
+      "1": 5,
+      "2": 0,
+      "3": 6
+    },
+    "played": [],
+    "current_trick": null,
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "student_answer": {
+    "move": "dog DOG"
+  },
+  "expected": {
+    "best_action": "pair 9 9",
+    "acceptable_actions": [],
+    "must_cite": [
+      "SP-02",
+      "R-21"
+    ],
+    "covered_by_playbook": true,
+    "mistake_type": "helped_opponent"
+  },
+  "source": "variant of EX-12"
+}

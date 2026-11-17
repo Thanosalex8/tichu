@@ -1,0 +1,53 @@
+{
+  "id": "EV-DF-01",
+  "type": "play",
+  "tag": "DEFENSE",
+  "difficulty": 2,
+  "context": "Ο δεξιός αντίπαλος δήλωσε Tichu και έχει πάει pass δύο φορές σε triples. Έχεις το lead.",
+  "question": "Με τι κάνεις lead;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "4",
+      "4",
+      "4",
+      "9",
+      "K",
+      "A"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": "tichu",
+      "2": null,
+      "3": null
+    },
+    "cards_left": {
+      "0": 6,
+      "1": 7,
+      "2": 9,
+      "3": 10
+    },
+    "played": [],
+    "current_trick": null,
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "student_answer": {
+    "move": "single A"
+  },
+  "expected": {
+    "best_action": "triple 4 4 4",
+    "acceptable_actions": [],
+    "must_cite": [
+      "LD-04",
+      "DF-03"
+    ],
+    "covered_by_playbook": true,
+    "mistake_type": "wasted_control"
+  },
+  "source": "variant of EX-13"
+}

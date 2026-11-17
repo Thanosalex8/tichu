@@ -1,0 +1,65 @@
+{
+  "id": "EV-PS-03",
+  "type": "passing",
+  "tag": "PASSING",
+  "difficulty": 3,
+  "context": "Ο partner σου δήλωσε Grand Tichu. Είναι η ώρα της ανταλλαγής. Έχεις τέσσερις A.",
+  "question": "Ποια κάρτα δίνεις σε κάθε παίκτη;",
+  "state": {
+    "phase": "pass",
+    "hand": [
+      "A",
+      "A",
+      "A",
+      "A",
+      "K",
+      "Q",
+      "J",
+      "9",
+      "7",
+      "6",
+      "4",
+      "3",
+      "2",
+      "MJ"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": "grand",
+      "3": null
+    },
+    "cards_left": {
+      "0": 14,
+      "1": 14,
+      "2": 14,
+      "3": 14
+    },
+    "played": [],
+    "current_trick": null,
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "student_answer": {
+    "left": "2",
+    "partner": "A",
+    "right": "3"
+  },
+  "expected": {
+    "best_action": "αριστερά: 2, partner: K, δεξιά: 3",
+    "acceptable_actions": [
+      "αριστερά: 3, partner: K, δεξιά: 2"
+    ],
+    "must_cite": [
+      "PS-03",
+      "PS-06"
+    ],
+    "covered_by_playbook": true,
+    "mistake_type": "broke_combo"
+  },
+  "source": "new (PS-06)"
+}

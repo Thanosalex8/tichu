@@ -1,0 +1,52 @@
+{
+  "id": "EV-EG-01",
+  "type": "play",
+  "tag": "ENDGAME",
+  "difficulty": 2,
+  "context": "Σου μένουν DRG και 7 7, έχεις lead και έχεις δηλώσει Tichu. Κανένα bomb δεν έχει εμφανιστεί.",
+  "question": "Με τι κάνεις lead;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "DRG",
+      "7",
+      "7"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": "tichu",
+      "1": null,
+      "2": null,
+      "3": null
+    },
+    "cards_left": {
+      "0": 3,
+      "1": 5,
+      "2": 4,
+      "3": 6
+    },
+    "played": [
+      "PHX"
+    ],
+    "current_trick": null,
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "student_answer": {
+    "move": "pair 7 7"
+  },
+  "expected": {
+    "best_action": "single DRG",
+    "acceptable_actions": [],
+    "must_cite": [
+      "EG-02",
+      "SP-05"
+    ],
+    "covered_by_playbook": true,
+    "mistake_type": "other"
+  },
+  "source": "variant of EX-11"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "EV-BM-02",
+  "type": "play",
+  "tag": "BOMBS",
+  "difficulty": 2,
+  "context": "Ο partner σου έκανε lead J και ο αριστερός αντίπαλος πήγε pass. Κανείς δεν έχει δηλώσει.",
+  "question": "Τι παίζεις;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "4",
+      "4",
+      "4",
+      "4",
+      "3",
+      "7",
+      "9"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": null,
+      "3": null
+    },
+    "cards_left": {
+      "0": 7,
+      "1": 9,
+      "2": 8,
+      "3": 10
+    },
+    "played": [],
+    "current_trick": {
+      "by": 2,
+      "combo": {
+        "type": "single",
+        "cards": [
+          "J"
+        ]
+      }
+    },
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "student_answer": {
+    "move": "bomb 4 4 4 4"
+  },
+  "expected": {
+    "best_action": "pass",
+    "acceptable_actions": [],
+    "must_cite": [
+      "BM-03",
+      "BM-01"
+    ],
+    "covered_by_playbook": true,
+    "mistake_type": "hurt_partner"
+  },
+  "source": "new"
+}

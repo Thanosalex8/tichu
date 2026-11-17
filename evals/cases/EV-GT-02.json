@@ -1,0 +1,49 @@
+{
+  "id": "EV-GT-02",
+  "type": "grand_tichu",
+  "tag": "GT_CALL",
+  "difficulty": 3,
+  "context": "Μοιράστηκαν οι πρώτες 8 κάρτες. Το σκορ είναι ισόπαλο και κανείς δεν έχει δηλώσει.",
+  "question": "Δηλώνεις Grand Tichu;",
+  "state": {
+    "phase": "grand_tichu",
+    "hand": [
+      "A",
+      "A",
+      "K",
+      "K",
+      "Q",
+      "J",
+      "9",
+      "5"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": null,
+      "3": null
+    },
+    "cards_left": null,
+    "played": [],
+    "current_trick": null,
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "student_answer": {
+    "call": true
+  },
+  "expected": {
+    "best_action": "no_call",
+    "acceptable_actions": [],
+    "must_cite": [
+      "GT-03"
+    ],
+    "covered_by_playbook": true,
+    "mistake_type": "overcall"
+  },
+  "source": "variant of EX-02"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "EV-DF-02",
+  "type": "play",
+  "tag": "DEFENSE",
+  "difficulty": 2,
+  "context": "Ο αριστερός αντίπαλος δήλωσε Tichu, έχει 9 κάρτες και έκανε lead 4. Σειρά σου.",
+  "question": "Τι παίζεις;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "3",
+      "6",
+      "6",
+      "9",
+      "K"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": null,
+      "3": "tichu"
+    },
+    "cards_left": {
+      "0": 5,
+      "1": 9,
+      "2": 8,
+      "3": 9
+    },
+    "played": [],
+    "current_trick": {
+      "by": 3,
+      "combo": {
+        "type": "single",
+        "cards": [
+          "4"
+        ]
+      }
+    },
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "student_answer": {
+    "move": "pass"
+  },
+  "expected": {
+    "best_action": "single 9",
+    "acceptable_actions": [],
+    "must_cite": [
+      "DF-03",
+      "FL-02",
+      "FL-03"
+    ],
+    "covered_by_playbook": true,
+    "mistake_type": "helped_opponent"
+  },
+  "source": "new"
+}

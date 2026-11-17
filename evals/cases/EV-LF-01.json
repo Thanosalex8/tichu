@@ -1,0 +1,57 @@
+{
+  "id": "EV-LF-01",
+  "type": "play",
+  "tag": "LEAD",
+  "difficulty": 1,
+  "context": "Έχεις το lead. Κανείς δεν έχει δηλώσει και δεν έχει παιχτεί κάτι ακόμα.",
+  "question": "Με τι κάνεις lead;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "9",
+      "9",
+      "Q",
+      "A"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": null,
+      "3": null
+    },
+    "cards_left": {
+      "0": 9,
+      "1": 11,
+      "2": 10,
+      "3": 12
+    },
+    "played": [],
+    "current_trick": null,
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "student_answer": {
+    "move": "single A"
+  },
+  "expected": {
+    "best_action": "straight 3 4 5 6 7",
+    "acceptable_actions": [],
+    "must_cite": [
+      "LD-01",
+      "LD-02",
+      "LD-03"
+    ],
+    "covered_by_playbook": true,
+    "mistake_type": "wasted_control"
+  },
+  "source": "new"
+}

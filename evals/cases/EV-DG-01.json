@@ -1,0 +1,50 @@
+{
+  "id": "EV-DG-01",
+  "type": "dragon_gift",
+  "tag": "DRAGON_GIFT",
+  "difficulty": 1,
+  "context": "Κερδίζεις λεβάδα με DRG. Ο αριστερός αντίπαλος έχει 4 κάρτες και ο δεξιός 10. Κανείς δεν έχει δηλώσει.",
+  "question": "Σε ποιον δίνεις τη λεβάδα;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "K",
+      "7",
+      "7",
+      "3"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": null,
+      "3": null
+    },
+    "cards_left": {
+      "0": 4,
+      "1": 10,
+      "2": 8,
+      "3": 4
+    },
+    "played": [],
+    "current_trick": null,
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "student_answer": {
+    "give_dragon_trick_to": "αριστερός αντίπαλος"
+  },
+  "expected": {
+    "best_action": "δεξιός αντίπαλος",
+    "acceptable_actions": [],
+    "must_cite": [
+      "SP-05"
+    ],
+    "covered_by_playbook": true,
+    "mistake_type": "wrong_target"
+  },
+  "source": "variant of EX-08"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "EV-GT-04",
+  "type": "grand_tichu",
+  "tag": "GT_CALL",
+  "difficulty": 2,
+  "context": "Μοιράστηκαν οι πρώτες 8 κάρτες. Ο partner σου έχει ήδη δηλώσει Grand Tichu. Το σκορ είναι ισόπαλο.",
+  "question": "Δηλώνεις κι εσύ Grand Tichu;",
+  "state": {
+    "phase": "grand_tichu",
+    "hand": [
+      "DRG",
+      "PHX",
+      "A",
+      "K",
+      "8",
+      "6",
+      "5",
+      "3"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": "grand",
+      "3": null
+    },
+    "cards_left": null,
+    "played": [],
+    "current_trick": null,
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "student_answer": {
+    "call": true
+  },
+  "expected": {
+    "best_action": "no_call",
+    "acceptable_actions": [],
+    "must_cite": [
+      "GT-03"
+    ],
+    "covered_by_playbook": true,
+    "mistake_type": "overcall"
+  },
+  "source": "new (GT-03 partner clause)"
+}

@@ -1,0 +1,65 @@
+{
+  "id": "EV-WI-01",
+  "type": "wish",
+  "tag": "WISH",
+  "difficulty": 1,
+  "context": "Στην ανταλλαγή έδωσες 7 στον αριστερό αντίπαλο, Q στον partner και 9 στον δεξιό αντίπαλο, που έχει δηλώσει Tichu. Παίζεις MJ ως πρώτο lead.",
+  "question": "Ποιο wish ζητάς;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "MJ",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "T",
+      "J",
+      "K",
+      "K",
+      "A",
+      "A",
+      "4"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": "tichu",
+      "2": null,
+      "3": null
+    },
+    "cards_left": {
+      "0": 14,
+      "1": 14,
+      "2": 14,
+      "3": 14
+    },
+    "played": [],
+    "current_trick": null,
+    "passed": {
+      "left": "7",
+      "partner": "Q",
+      "right": "9"
+    },
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "student_answer": {
+    "wish": "wish Q"
+  },
+  "expected": {
+    "best_action": "wish 9",
+    "acceptable_actions": [],
+    "must_cite": [
+      "WI-02",
+      "WI-03"
+    ],
+    "covered_by_playbook": true,
+    "mistake_type": "wrong_target"
+  },
+  "source": "variant of EX-07"
+}

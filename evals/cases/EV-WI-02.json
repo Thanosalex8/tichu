@@ -1,0 +1,66 @@
+{
+  "id": "EV-WI-02",
+  "type": "wish",
+  "tag": "WISH",
+  "difficulty": 1,
+  "context": "Στην ανταλλαγή έδωσες 6 στον αριστερό αντίπαλο, K στον partner και Q στον δεξιό αντίπαλο. Κανείς δεν έχει δηλώσει. Παίζεις MJ 2 3 4 5 ως πρώτο lead.",
+  "question": "Ποιο wish ζητάς;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "MJ",
+      "2",
+      "3",
+      "4",
+      "5",
+      "7",
+      "8",
+      "8",
+      "9",
+      "T",
+      "J",
+      "A",
+      "A",
+      "9"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": null,
+      "3": null
+    },
+    "cards_left": {
+      "0": 14,
+      "1": 14,
+      "2": 14,
+      "3": 14
+    },
+    "played": [],
+    "current_trick": null,
+    "passed": {
+      "left": "6",
+      "partner": "K",
+      "right": "Q"
+    },
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "student_answer": {
+    "wish": "wish 6"
+  },
+  "expected": {
+    "best_action": "wish 6",
+    "acceptable_actions": [
+      "wish Q"
+    ],
+    "must_cite": [
+      "WI-02"
+    ],
+    "covered_by_playbook": true,
+    "mistake_type": "none"
+  },
+  "source": "new (correct student)"
+}

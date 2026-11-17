@@ -1,0 +1,60 @@
+{
+  "id": "EV-PT-01",
+  "type": "play",
+  "tag": "PARTNER_SUPPORT",
+  "difficulty": 1,
+  "context": "Ο partner σου δήλωσε Tichu και έκανε lead 7. Ο αριστερός αντίπαλος (που παίζει πριν από σένα) έπαιξε T. Σειρά σου.",
+  "question": "Τι παίζεις;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "A",
+      "Q",
+      "4"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": "tichu",
+      "3": null
+    },
+    "cards_left": {
+      "0": 3,
+      "1": 8,
+      "2": 9,
+      "3": 5
+    },
+    "played": [],
+    "current_trick": {
+      "by": 3,
+      "combo": {
+        "type": "single",
+        "cards": [
+          "T"
+        ]
+      }
+    },
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "student_answer": {
+    "move": "pass"
+  },
+  "expected": {
+    "best_action": "single Q",
+    "acceptable_actions": [
+      "single A"
+    ],
+    "must_cite": [
+      "FL-02",
+      "PT-04"
+    ],
+    "covered_by_playbook": true,
+    "mistake_type": "helped_opponent"
+  },
+  "source": "variant of EX-10"
+}

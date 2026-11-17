@@ -1,0 +1,49 @@
+{
+  "id": "EV-EG-03",
+  "type": "play",
+  "tag": "ENDGAME",
+  "difficulty": 3,
+  "context": "Ο δεξιός αντίπαλος έχει 1 κάρτα. Σου μένουν 7 7 και J και έχεις το lead. Κανείς δεν έχει δηλώσει.",
+  "question": "Με τι κάνεις lead;",
+  "state": {
+    "phase": "play",
+    "hand": [
+      "7",
+      "7",
+      "J"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": null,
+      "3": null
+    },
+    "cards_left": {
+      "0": 3,
+      "1": 1,
+      "2": 4,
+      "3": 5
+    },
+    "played": [],
+    "current_trick": null,
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "student_answer": {
+    "move": "single J"
+  },
+  "expected": {
+    "best_action": "pair 7 7",
+    "acceptable_actions": [],
+    "must_cite": [
+      "EG-06"
+    ],
+    "covered_by_playbook": true,
+    "mistake_type": "helped_opponent"
+  },
+  "source": "new (EG-06, heuristic)"
+}

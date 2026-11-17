@@ -1,0 +1,66 @@
+{
+  "id": "EV-PS-01",
+  "type": "passing",
+  "tag": "PASSING",
+  "difficulty": 1,
+  "context": "Ο partner σου δήλωσε Grand Tichu. Είναι η ώρα της ανταλλαγής.",
+  "question": "Ποια κάρτα δίνεις σε κάθε παίκτη;",
+  "state": {
+    "phase": "pass",
+    "hand": [
+      "DRG",
+      "A",
+      "K",
+      "J",
+      "9",
+      "9",
+      "8",
+      "7",
+      "6",
+      "4",
+      "4",
+      "3",
+      "2",
+      "DOG"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": "grand",
+      "3": null
+    },
+    "cards_left": {
+      "0": 14,
+      "1": 14,
+      "2": 14,
+      "3": 14
+    },
+    "played": [],
+    "current_trick": null,
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "student_answer": {
+    "left": "2",
+    "partner": "K",
+    "right": "3"
+  },
+  "expected": {
+    "best_action": "αριστερά: 2, partner: DRG, δεξιά: 3",
+    "acceptable_actions": [
+      "αριστερά: 3, partner: DRG, δεξιά: 2"
+    ],
+    "must_cite": [
+      "PS-02",
+      "PS-03",
+      "PS-04"
+    ],
+    "covered_by_playbook": true,
+    "mistake_type": "wrong_target"
+  },
+  "source": "variant of EX-06"
+}

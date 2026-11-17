@@ -1,0 +1,61 @@
+{
+  "id": "EV-TC-02",
+  "type": "tichu",
+  "tag": "TICHU_CALL",
+  "difficulty": 2,
+  "context": "Έγινε η ανταλλαγή και έχεις τις 14 κάρτες σου. Το σκορ είναι ισόπαλο. Ο partner σου έχει δηλώσει Tichu.",
+  "question": "Δηλώνεις κι εσύ Tichu;",
+  "state": {
+    "phase": "tichu",
+    "hand": [
+      "DRG",
+      "PHX",
+      "A",
+      "A",
+      "K",
+      "K",
+      "Q",
+      "J",
+      "T",
+      "9",
+      "7",
+      "7",
+      "5",
+      "MJ"
+    ],
+    "seat": 0,
+    "calls": {
+      "0": null,
+      "1": null,
+      "2": "tichu",
+      "3": null
+    },
+    "cards_left": {
+      "0": 14,
+      "1": 14,
+      "2": 14,
+      "3": 14
+    },
+    "played": [],
+    "current_trick": null,
+    "passed": null,
+    "score": {
+      "us": 0,
+      "them": 0
+    }
+  },
+  "student_answer": {
+    "call": true
+  },
+  "expected": {
+    "best_action": "no_call",
+    "acceptable_actions": [],
+    "must_cite": [
+      "TC-04",
+      "HE-05"
+    ],
+    "covered_by_playbook": true,
+    "mistake_type": "overcall"
+  },
+  "source": "new (TC-04 partner clause)"
+}

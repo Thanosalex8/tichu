@@ -695,7 +695,8 @@
   // 1. Κουμπί εκτύπωσης
   // Back link to the app only when served by it (not when opened by double-click).
   var al = document.getElementById('app-link');
-  if (al && /^https?:$/.test(location.protocol)) al.hidden = false;
+  // The static GitHub Pages copy has no app behind it, so the link stays hidden there.
+  if (al && /^https?:$/.test(location.protocol) && !/\.github\.io$/.test(location.hostname)) al.hidden = false;
   var pb = document.getElementById('print-btn');
   if (pb) pb.addEventListener('click', function () { window.print(); });
 

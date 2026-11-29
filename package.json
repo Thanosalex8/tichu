@@ -1,5 +1,5 @@
 {
-  "name": "tichu-101",
+  "name": "tichu",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "db:generate": "drizzle-kit generate",
-    "eval": "tsx --conditions=react-server evals/run.ts"
+    "eval": "tsx --conditions=react-server evals/run.ts",
+    "pdf": "node scripts/make-pdf.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.9.0",
@@ -31,6 +32,7 @@
     "drizzle-kit": "^0.31.11",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "playwright": "1.65.0",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^5",

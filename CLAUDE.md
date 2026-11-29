@@ -1,12 +1,15 @@
-# Tichu 101 — οδηγίες project για το Claude Code
+# Tichu · Από το μηδέν στο hero — οδηγίες project για το Claude Code
 
 ## Τι είναι
+Μία εφαρμογή σε τρία βήματα: **① Κανόνες** (ο οδηγός κανόνων, `/rulebook/index.html`) → **② Στρατηγική** (το playbook, `/playbook`) → **③ Εξάσκηση** (drills με AI coach, `/drills`). Ενώθηκαν εδώ (2026-11-29) το παλιό «Tichu Rule book» και το «tichu-101».
+
 Web app για **προσωποποιημένη εκπαίδευση στο Tichu με AI**. Ο χρήστης λύνει ασκήσεις (drills), παίρνει εξηγήσεις από έναν AI coach, και το app προσαρμόζει τις ασκήσεις στις αδυναμίες του.
 
 ## Πηγές αλήθειας (διάβασέ τες πριν από κάθε σημαντική αλλαγή)
 | Αρχείο | Τι περιέχει |
 |---|---|
 | `.claude/skills/tichu-playbook/` | **Η μοναδική πηγή στρατηγικής** (κανόνες με IDs: R-, HE-, GT-, TC-, PS-, WI-, LD-, FL-, SP-, BM-, PT-, DF-, EG-, CC-, SC-, CO-, EX-) |
+| `public/rulebook/` | Ο οδηγός κανόνων για παίκτες (στατικό HTML + PDF, βλ. `docs/RULEBOOK.md`). Είναι **κανόνες για ανθρώπους, όχι στρατηγική**. Για τον coach η πηγή μένει το playbook |
 | `docs/SPEC.md` | Λειτουργίες, MVP, data model |
 | `docs/ARCHITECTURE.md` | Stack, δομή φακέλων, ροή κλήσεων AI |
 | `docs/COACH-PROMPTS.md` | System prompts του coach και του grader |
@@ -41,6 +44,7 @@ npm test             # unit tests (Vitest)
 npm run lint         # ESLint
 npm run build        # production build (γεννά και τα route types για το tsc)
 npm run db:generate  # νέο migration στο drizzle/ μετά από αλλαγή στο src/db/schema.ts
+npm run pdf          # ξαναφτιάχνει το public/rulebook/Tichu-Rulebook.pdf (Playwright)
 npm run eval         # eval set (από το M3): npm run eval -- --model claude-opus-5-5
 ```
 Η βάση (`data/tichu.db`) δημιουργείται αυτόματα με το πρώτο `getDb()`, εφαρμόζει τα migrations και φτιάχνει τον τοπικό χρήστη (id 1).

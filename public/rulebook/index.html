@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tichu · Ο οδηγός κανόνων</title>
+<meta name="description" content="Ανεπίσημος ελληνικός οδηγός κανόνων για το επιτραπέζιο Tichu, για παίκτες που δεν το έχουν ξαναπαίξει.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+
+<header class="topbar" id="top">
+  <a class="brand" href="#cover" aria-label="Αρχή του οδηγού">Tichu <span>· Ο οδηγός κανόνων</span></a>
+  <a class="btn" id="app-link" href="/" hidden>← Διαδρομή Tichu</a>
+  <button class="btn" type="button" id="print-btn">Εκτύπωση / PDF</button>
+  <details class="mobile-nav">
+    <summary class="btn" aria-label="Μενού περιεχομένων">☰ Μενού</summary>
+    <ol id="mobile-toc"></ol>
+  </details>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Περιεχόμενα">
+    <h2>Περιεχόμενα</h2>
+    <ol id="side-toc"></ol>
+  </aside>
+
+  <main id="main">
+
+    <!-- ============ ΕΞΩΦΥΛΛΟ ============ -->
+    <section class="cover" id="cover" aria-label="Εξώφυλλο">
+      <svg class="orn" viewBox="0 0 560 90" role="img" aria-label="Διακοσμητικά σύμβολα των τεσσάρων χρωμάτων" style="color:#e0b44c">
+        <path d="M10 45 H210 M350 45 H550" stroke="#e0b44c" stroke-width="2"/>
+        <path d="M200 45 l10 -6 l10 6 l-10 6z M340 45 l10 -6 l10 6 l-10 6z" fill="#e0b44c"/>
+        <use href="#s-jade"   x="226" y="26" width="26" height="26"/>
+        <use href="#s-pagoda" x="256" y="26" width="26" height="26"/>
+        <use href="#s-star"   x="286" y="26" width="26" height="26"/>
+        <use href="#s-sword"  x="316" y="26" width="26" height="26"/>
+      </svg>
+      <h1>Tichu</h1>
+      <p class="sub">Ο οδηγός κανόνων</p>
+      <div class="hand center" data-cards="MJ PHX DRG DOG" data-size="lg" data-label="Τα τέσσερα ειδικά φύλλα" style="margin-top:26px"></div>
+      <p class="tag">Το παιχνίδι με τις ομάδες των δύο, για όσους το παίζουν για πρώτη φορά.</p>
+    </section>
+
+    <!-- ============ ΠΕΡΙΕΧΟΜΕΝΑ ============ -->
+    <section class="chapter toc" id="contents" aria-labelledby="h-contents">
+      <h2 id="h-contents">Περιεχόμενα</h2>
+      <ol>
+        <li><a href="#s1">Τι είναι το Tichu</a></li>
+        <li><a href="#s2">Η τράπουλα (56 φύλλα)</a></li>
+        <li><a href="#s3">Τα ειδικά φύλλα</a></li>
+        <li><a href="#s4">Μοιρασιά και προετοιμασία</a></li>
+        <li><a href="#s5">Πώς παίζεται ένα χέρι</a></li>
+        <li><a href="#s6">Οι συνδυασμοί και οι bombs</a></li>
+        <li><a href="#s7">Η ευχή του Mah Jong</a></li>
+        <li><a href="#s8">Τέλος γύρου</a></li>
+        <li><a href="#s9">Βαθμολογία</a></li>
+        <li><a href="#s10">Στρατηγική για αρχάριους</a></li>
+        <li><a href="#s11">Γρήγορη αναφορά</a></li>
+        <li><a href="#s12">Συχνές ερωτήσεις</a></li>
+      </ol>
+      <div class="callout tip" style="margin-top:2em">
+        <span class="ct">Πώς να διαβάσεις τον οδηγό</span>
+        <p>Αν είναι η πρώτη σου φορά, διάβασε τις ενότητες 1 έως 6 με τη σειρά και παίξτε ένα δοκιμαστικό χέρι. Τα υπόλοιπα (ευχή, βαθμολογία, ερωτήσεις) θα τα χρειαστείτε όταν προκύψουν στο τραπέζι. Η γρήγορη αναφορά της ενότητας 11 χωράει σε μία σελίδα και αξίζει να τυπωθεί.</p>
+      </div>
+      <p class="mini" style="margin-top:1.6em;color:var(--muted)">Ο οδηγός είναι ανεπίσημος και γραμμένος από την αρχή με δικά μας λόγια. Οι κανόνες ελέγχθηκαν με τον επίσημο κανονισμό των Fata Morgana / Abacusspiele (σε μετάφραση) και με συζητήσεις παικτών. Το Tichu είναι σήμα κατατεθέν των εκδοτών του και τα σχέδια των φύλλων εδώ είναι δικά μας, όχι τα επίσημα.</p>
+    </section>
+
+    <!-- ============ 1. ΤΙ ΕΙΝΑΙ ============ -->
+    <section class="chapter newpage" id="s1" aria-labelledby="h1">
+      <h2 id="h1"><span class="num">1</span>Τι είναι το Tichu</h2>
+      <p class="lead">Το Tichu είναι παιχνίδι με φύλλα για <strong>τέσσερις παίκτες σε δύο ομάδες των δύο</strong>. Οι συμπαίκτες κάθονται <strong>απέναντι</strong> ο ένας από τον άλλον.</p>
+
+      <figure>
+        <svg class="diagram" viewBox="0 0 520 330" role="img" aria-labelledby="fig1t fig1d">
+          <title id="fig1t">Θέσεις γύρω από το τραπέζι</title>
+          <desc id="fig1d">Τέσσερις παίκτες κάθονται γύρω από ένα τραπέζι. Ο παίκτης κάτω και ο παίκτης πάνω είναι η Ομάδα Α. Οι δύο στα πλάγια είναι η Ομάδα Β. Η σειρά παιχνιδιού πηγαίνει προς τα δεξιά, αντίστροφα από τους δείκτες του ρολογιού.</desc>
+          <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#e0b44c"/></marker></defs>
+          <rect x="140" y="74" width="240" height="176" rx="38" fill="#0f5a43" stroke="#e0b44c" stroke-width="4"/>
+          <path d="M260 60 V268" stroke="#e0b44c" stroke-width="2.5" stroke-dasharray="6 6" opacity=".8"/>
+          <path d="M126 165 H394" stroke="#f1b9bf" stroke-width="2.5" stroke-dasharray="6 6" opacity=".8"/>
+          <path d="M260 214 A50 50 0 1 0 210 164" fill="none" stroke="#e0b44c" stroke-width="3" marker-end="url(#ar1)"/>
+          <rect x="205" y="266" width="110" height="44" rx="22" fill="#17795a"/>
+          <text x="260" y="285" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Εσύ</text>
+          <text x="260" y="300" text-anchor="middle" fill="#d6efe5" font-size="10" letter-spacing="1">ΟΜΑΔΑ Α</text>
+          <rect x="205" y="20" width="110" height="44" rx="22" fill="#17795a"/>
+          <text x="260" y="39" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Συμπαίκτης</text>
+          <text x="260" y="54" text-anchor="middle" fill="#d6efe5" font-size="10" letter-spacing="1">ΟΜΑΔΑ Α</text>
+          <rect x="6" y="143" width="120" height="44" rx="22" fill="#b0261c"/>
+          <text x="66" y="162" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Αντίπαλος</text>
+          <text x="66" y="177" text-anchor="middle" fill="#fbd9dc" font-size="10" letter-spacing="1">ΟΜΑΔΑ Β</text>
+          <rect x="394" y="143" width="120" height="44" rx="22" fill="#b0261c"/>
+          <text x="454" y="162" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Αντίπαλος</text>
+          <text x="454" y="177" text-anchor="middle" fill="#fbd9dc" font-size="10" letter-spacing="1">ΟΜΑΔΑ Β</text>
+          <text x="260" y="168" text-anchor="middle" fill="#f6e7b4" font-size="11">σειρά</text>
+        </svg>
+        <figcaption><b>Σχήμα 1.</b> Οι θέσεις στο τραπέζι. Οι διακεκομμένες γραμμές ενώνουν τους συμπαίκτες. Το παιχνίδι κινείται <b>προς τα δεξιά</b> (αντίστροφα από τους δείκτες του ρολογιού).</figcaption>
+      </figure>
+
+      <h3>Ο στόχος</h3>
+      <p>Σε κάθε γύρο προσπαθείς να <strong>ξεφορτωθείς πρώτος όλα τα φύλλα σου</strong>, και ταυτόχρονα να βοηθήσεις τον συμπαίκτη σου να τα καταφέρει κι εκείνος. Τα φύλλα που κερδίζετε στη διαδρομή αξίζουν πόντους και, όταν τελειώσει ο γύρος, οι πόντοι προστίθενται στο σκορ της ομάδας.</p>
+      <p>Νικητής είναι η ομάδα που φτάνει πρώτη τους <strong>1000 πόντους</strong> (ή όσους συμφωνήσετε εξαρχής, για πιο σύντομο ή πιο μακρύ παιχνίδι).</p>
+
+      <div class="callout tip">
+        <span class="ct">Συμβουλή</span>
+        <p>Το Tichu δεν είναι «βγες πρώτος και τα υπόλοιπα δεν μετράνε». Αν βγείτε <em>και οι δύο</em> πρώτοι, παίρνετε 200 πόντους μονομιάς. Η ομαδική σκέψη είναι το μισό παιχνίδι.</p>
+      </div>
+
+      <figure class="photo-slot" data-photo>
+        <img src="img/photos/tichu-table.jpg" alt="Παίκτες γύρω από ένα τραπέζι παίζοντας Tichu" loading="lazy" onerror="this.remove()">
+        <span class="ph-text">Εδώ μπορεί να μπει δική σου φωτογραφία:<br><code>img/photos/tichu-table.jpg</code></span>
+        <figcaption>Φωτογραφία: Tichu στο τραπέζι.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ 2. ΤΡΑΠΟΥΛΑ ============ -->
+    <section class="chapter" id="s2" aria-labelledby="h2s">
+      <h2 id="h2s"><span class="num">2</span>Η τράπουλα (56 φύλλα)</h2>
+      <p>Η τράπουλα έχει <strong>56 φύλλα</strong>: 52 «κανονικά» και 4 ειδικά. Τα κανονικά είναι τέσσερα χρώματα με 13 φύλλα το καθένα, από το 2 μέχρι τον Άσσο. Σε αντίθεση με την κλασική τράπουλα, εδώ τα χρώματα δεν έχουν διαφορά αξίας: ένα 7 Νεφρίτη και ένα 7 Σπαθιά είναι ίσα. Το χρώμα μετράει μόνο στις bombs με σκάλα (ενότητα 6).</p>
+
+      <h3>Τα τέσσερα χρώματα</h3>
+      <div class="ex four" aria-label="Τα τέσσερα χρώματα με τα σύμβολά τους">
+        <div class="item center"><div class="hand" data-cards="jA" data-size="lg"></div><span class="lbl">Νεφρίτης (Jade) · πράσινο, δίσκος</span></div>
+        <div class="item center"><div class="hand" data-cards="pA" data-size="lg"></div><span class="lbl">Παγόδες (Pagodas) · μπλε, παγόδα</span></div>
+        <div class="item center"><div class="hand" data-cards="sA" data-size="lg"></div><span class="lbl">Αστέρια (Stars) · χρυσό, αστέρι</span></div>
+        <div class="item center"><div class="hand" data-cards="wA" data-size="lg"></div><span class="lbl">Σπαθιά (Swords) · κόκκινο, σπαθί</span></div>
+      </div>
+
+      <h3>Οι αξίες από το 2 μέχρι τον Άσσο</h3>
+      <p>Από τη μικρότερη στη μεγαλύτερη: 2, 3, 4, 5, 6, 7, 8, 9, 10, Βαλές (J), Ντάμα (Q), Βασιλιάς (K), Άσσος (A). Ο Άσσος είναι πάντα <em>ψηλός</em>. Δεν μπορεί να παίξει ως «1».</p>
+      <figure>
+        <div class="ex">
+          <div class="hand" data-cards="s2 s3 s4 s5 s6 s7 s8 s9 s10 sJ sQ sK sA" data-size="xs" data-label="Τα φύλλα ενός χρώματος από το 2 μέχρι τον Άσσο"></div>
+        </div>
+        <figcaption><b>Σχήμα 2.</b> Ένα ολόκληρο χρώμα (Αστέρια), από τη μικρότερη προς τη μεγαλύτερη αξία. Τα υπόλοιπα τρία χρώματα είναι ίδια.</figcaption>
+      </figure>
+
+      <h3>Τα τέσσερα ειδικά φύλλα</h3>
+      <figure>
+        <div class="ex four">
+          <div class="item center"><div class="hand" data-cards="MJ" data-size="lg"></div><span class="lbl">Mah Jong</span></div>
+          <div class="item center"><div class="hand" data-cards="DOG" data-size="lg"></div><span class="lbl">Σκύλος (Dog)</span></div>
+          <div class="item center"><div class="hand" data-cards="PHX" data-size="lg"></div><span class="lbl">Φοίνικας (Phoenix)</span></div>
+          <div class="item center"><div class="hand" data-cards="DRG" data-size="lg"></div><span class="lbl">Δράκος (Dragon)</span></div>
+        </div>
+        <figcaption><b>Σχήμα 3.</b> Τα ειδικά φύλλα. Τα σχέδια είναι πρωτότυπα για αυτόν τον οδηγό και διαφέρουν από της επίσημης έκδοσης.</figcaption>
+      </figure>
+
+      <figure class="photo-slot" data-photo>
+        <img src="img/photos/tichu-deck.jpg" alt="Η τράπουλα Tichu απλωμένη στο τραπέζι" loading="lazy" onerror="this.remove()">
+        <span class="ph-text">Εδώ μπορεί να μπει δική σου φωτογραφία της τράπουλας:<br><code>img/photos/tichu-deck.jpg</code></span>
+        <figcaption>Φωτογραφία: η τράπουλα.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ 3. ΕΙΔΙΚΑ ============ -->
+    <section class="chapter" id="s3" aria-labelledby="h3s">
+      <h2 id="h3s"><span class="num">3</span>Τα ειδικά φύλλα</h2>
+      <p>Τα τέσσερα ειδικά φύλλα είναι ο λόγος που το Tichu δεν μοιάζει με άλλα παιχνίδια. Δες τα ένα ένα.</p>
+
+      <div class="special">
+        <div class="hand" data-cards="MJ" data-size="lg"></div>
+        <div>
+          <h3>Mah Jong <span class="en">(Μα Τζονγκ)</span></h3>
+          <div class="chips"><span class="chip">Αξία 1</span><span class="chip">0 πόντοι</span></div>
+          <ul>
+            <li>Είναι το <strong>μικρότερο</strong> φύλλο της τράπουλας (αξία 1) και μπορεί να παιχτεί μόνο του ή ως αρχή σκάλας (1-2-3-4-5).</li>
+            <li>Όποιος το έχει <strong>ξεκινά το πρώτο χέρι</strong> του γύρου. Δεν είναι υποχρεωμένος να το παίξει αμέσως· μπορεί να ξεκινήσει με οποιονδήποτε άλλο συνδυασμό.</li>
+            <li>Όταν το παίξει, μπορεί να δηλώσει μια <strong>ευχή (wish)</strong> για ένα νούμερο από 2 μέχρι Άσσο. Δες την ενότητα 7.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="special">
+        <div class="hand" data-cards="DOG" data-size="lg"></div>
+        <div>
+          <h3>Σκύλος <span class="en">(Dog)</span></h3>
+          <div class="chips"><span class="chip">Χωρίς αξία</span><span class="chip">0 πόντοι</span></div>
+          <ul>
+            <li>Παίζεται μόνο <strong>όταν ξεκινάς εσύ ένα χέρι</strong> και μόνο ως μονό φύλλο. Δεν μπορείς να τον βάλεις πάνω σε χέρι άλλου.</li>
+            <li>Δίνει αμέσως τη σειρά να ξεκινήσει ο <strong>συμπαίκτης σου</strong>. Αν ο συμπαίκτης έχει ήδη βγει από το γύρο, ξεκινά ο επόμενος παίκτης με τη σειρά.</li>
+            <li>Μια bomb δεν μπορεί να παιχτεί πάνω σε Σκύλο.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="special">
+        <div class="hand" data-cards="PHX" data-size="lg"></div>
+        <div>
+          <h3>Φοίνικας <span class="en">(Phoenix)</span></h3>
+          <div class="chips"><span class="chip neg">−25 πόντοι</span></div>
+          <ul>
+            <li>Είναι <strong>τζόκερ</strong>: αντικαθιστά οποιοδήποτε νούμερο από 2 μέχρι Άσσο σε ζευγάρι, τριάδα, full house, διαδοχικά ζευγάρια και σκάλες. <strong>Δεν μπαίνει σε bomb.</strong></li>
+            <li>Σε σκάλα, εσύ δηλώνεις ποιο νούμερο αντικαθιστά.</li>
+            <li>Ως <strong>μονό φύλλο</strong> αξίζει «μισό παραπάνω» από το φύλλο που έπαιξε ο προηγούμενος (π.χ. πάνω σε 8 αξίζει 8,5). Έτσι νικά ακόμη και τον Άσσο, αλλά <strong>όχι τον Δράκο</strong>. Αν ξεκινάς εσύ με Φοίνικα μόνο του, αξίζει 1,5 (λίγο πάνω από το Mah Jong).</li>
+            <li>Στο μέτρημα πόντων ο Φοίνικας είναι <strong>αρνητικός</strong>: όποιος τον κερδίσει χάνει 25.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="special">
+        <div class="hand" data-cards="DRG" data-size="lg"></div>
+        <div>
+          <h3>Δράκος <span class="en">(Dragon)</span></h3>
+          <div class="chips"><span class="chip pos">+25 πόντοι</span></div>
+          <ul>
+            <li>Είναι το <strong>ισχυρότερο μονό φύλλο</strong> του παιχνιδιού. Παίζεται μόνο του και νικά ακόμη και τον Άσσο και τον Φοίνικα.</li>
+            <li>Τον νικά μόνο μια <strong>bomb</strong>.</li>
+            <li>Αν ο Δράκος κερδίσει το χέρι, ο παίκτης <strong>πρέπει να δώσει όλα τα φύλλα του χεριού σε έναν αντίπαλο</strong> της επιλογής του (μαζί και τους 25 πόντους του Δράκου). Αν όμως μια bomb χτυπήσει τον Δράκο, το χέρι δεν δίνεται σε κανέναν.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout mistake">
+        <span class="ct">Συνηθισμένο λάθος</span>
+        <p>Ο Δράκος είναι ισχυρός, αλλά οι 25 πόντοι του πάνε στους αντιπάλους όταν κερδίσει χέρι. Αξίζει όταν σε βοηθά να ελέγξεις το παιχνίδι ή να <em>βγεις πρώτος</em>, όχι για τους πόντους του.</p>
+      </div>
+    </section>
+
+    <!-- ============ 4. ΜΟΙΡΑΣΙΑ ============ -->
+    <section class="chapter" id="s4" aria-labelledby="h4s">
+      <h2 id="h4s"><span class="num">4</span>Μοιρασιά και προετοιμασία</h2>
+      <p>Πριν παιχτεί το πρώτο φύλλο γίνονται τρία πράγματα, με αυτή τη σειρά:</p>
+      <ol class="steps">
+        <li><strong>Μοιράζονται 8 φύλλα</strong> σε κάθε παίκτη, κλειστά.</li>
+        <li><strong>Αποφάσεις για Grand Tichu.</strong> Κοιτάς μόνο αυτά τα 8 και λες αν θα δηλώσεις.</li>
+        <li><strong>Μοιράζονται τα υπόλοιπα 6</strong> φύλλα, ώστε ο καθένας να έχει 14.</li>
+        <li><strong>Ανταλλαγή φύλλων</strong> και μετά ξεκινά το παιχνίδι.</li>
+      </ol>
+
+      <h3>Grand Tichu <span class="en">(Μεγάλο Tichu)</span></h3>
+      <p>Με τα 8 πρώτα φύλλα στο χέρι, μπορείς να δηλώσεις <strong>Grand Tichu</strong>. Ποντάρεις ότι θα είσαι ο <em>πρώτος</em> που θα βγει από τον γύρο.</p>
+      <div class="chips"><span class="chip pos">Βγαίνεις πρώτος: +200</span><span class="chip neg">Δεν βγαίνεις πρώτος: −200</span></div>
+      <p>Η δήλωση γίνεται <strong>πριν δεις τα άλλα 6 φύλλα</strong>. Είναι τολμηρό στοίχημα, καλό μόνο όταν τα 8 φύλλα έχουν ήδη ισχυρό παιχνίδι (Άσσους, Δράκο, Φοίνικα, bomb).</p>
+
+      <h3>Η ανταλλαγή φύλλων</h3>
+      <p>Με τα 14 φύλλα στο χέρι, ο καθένας διαλέγει <strong>τρία φύλλα</strong> και τα βάζει <strong>κλειστά</strong> μπροστά σε κάθε έναν από τους άλλους τρεις: ένα στον αντίπαλο αριστερά, ένα στον συμπαίκτη και ένα στον αντίπαλο δεξιά. Όταν όλοι τελειώσουν, ο καθένας παίρνει τα τρία φύλλα που του έδωσαν και τα προσθέτει στο χέρι του. Έτσι ο καθένας έχει πάλι 14 φύλλα.</p>
+      <figure>
+        <svg class="diagram" viewBox="0 0 520 330" role="img" aria-labelledby="fig4t fig4d">
+          <title id="fig4t">Ανταλλαγή φύλλων</title>
+          <desc id="fig4d">Ο παίκτης κάτω δίνει ένα κλειστό φύλλο στον αντίπαλο αριστερά, ένα στον συμπαίκτη του απέναντι και ένα στον αντίπαλο δεξιά.</desc>
+          <defs><marker id="ar4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#e0b44c"/></marker></defs>
+          <rect x="140" y="74" width="240" height="176" rx="38" fill="#0f5a43" stroke="#e0b44c" stroke-width="4"/>
+          <path d="M205 288 Q90 288 66 192" fill="none" stroke="#e0b44c" stroke-width="3" marker-end="url(#ar4)"/>
+          <path d="M260 264 V70" fill="none" stroke="#e0b44c" stroke-width="3" marker-end="url(#ar4)"/>
+          <path d="M315 288 Q430 288 454 192" fill="none" stroke="#e0b44c" stroke-width="3" marker-end="url(#ar4)"/>
+          <g fill="#0f5a43" stroke="#e0b44c" stroke-width="2"><rect x="104" y="253" width="17" height="24" rx="3"/><rect x="251.5" y="153" width="17" height="24" rx="3"/><rect x="399" y="253" width="17" height="24" rx="3"/></g>
+          <rect x="205" y="266" width="110" height="44" rx="22" fill="#17795a"/>
+          <text x="260" y="285" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Εσύ</text>
+          <text x="260" y="300" text-anchor="middle" fill="#d6efe5" font-size="10" letter-spacing="1">ΟΜΑΔΑ Α</text>
+          <rect x="205" y="20" width="110" height="44" rx="22" fill="#17795a"/>
+          <text x="260" y="39" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Συμπαίκτης</text>
+          <text x="260" y="54" text-anchor="middle" fill="#d6efe5" font-size="10" letter-spacing="1">ΟΜΑΔΑ Α</text>
+          <rect x="6" y="143" width="120" height="44" rx="22" fill="#b0261c"/>
+          <text x="66" y="162" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Αντίπαλος</text>
+          <text x="66" y="177" text-anchor="middle" fill="#fbd9dc" font-size="10" letter-spacing="1">ΑΡΙΣΤΕΡΑ</text>
+          <rect x="394" y="143" width="120" height="44" rx="22" fill="#b0261c"/>
+          <text x="454" y="162" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Αντίπαλος</text>
+          <text x="454" y="177" text-anchor="middle" fill="#fbd9dc" font-size="10" letter-spacing="1">ΔΕΞΙΑ</text>
+        </svg>
+        <figcaption><b>Σχήμα 4.</b> Ένα κλειστό φύλλο σε καθέναν από τους άλλους τρεις. Το ίδιο κάνουν ταυτόχρονα και οι υπόλοιποι.</figcaption>
+      </figure>
+      <div class="callout important">
+        <span class="ct">Σημαντικό</span>
+        <p>Τα φύλλα που δίνεις τα διαλέγεις <em>πριν</em> δεις τι σου δίνουν οι άλλοι. Μόνο μετά την ανταλλαγή ανοίγεις και κοιτάς τα καινούργια σου φύλλα. Η συζήτηση «να σου δώσω αυτό;» με τον συμπαίκτη απαγορεύεται.</p>
+      </div>
+
+      <h3>Tichu <span class="en">(Μικρό Tichu)</span></h3>
+      <p>Το κανονικό <strong>Tichu</strong> είναι μικρότερο στοίχημα. Μπορείς να το δηλώσεις οποιαδήποτε στιγμή <strong>πριν παίξεις το πρώτο σου φύλλο</strong>: πριν την ανταλλαγή, μετά την ανταλλαγή, ακόμα και αφού έχουν περάσει μερικά χέρια, αρκεί να μην έχεις παίξει φύλλο. Αν έχεις ήδη δηλώσει Grand Tichu, δεν μπορείς να δηλώσεις και Tichu.</p>
+      <div class="chips"><span class="chip pos">Βγαίνεις πρώτος: +100</span><span class="chip neg">Δεν βγαίνεις πρώτος: −100</span></div>
+      <p>Μπορούν να δηλώσουν και οι δύο της ίδιας ομάδας, και οι δύο ομάδες. Κάθε δήλωση κρίνεται μόνη της: μετράει μόνο αν ο ίδιος ο παίκτης που τη δήλωσε βγει πρώτος.</p>
+      <div class="callout tip">
+        <span class="ct">Συμβουλή</span>
+        <p>Αν δηλώσεις Tichu πριν την ανταλλαγή, ο συμπαίκτης σου καταλαβαίνει ότι χρειάζεσαι ισχυρό φύλλο. Δεν είναι υποχρεωμένος να στο δώσει, αλλά τώρα ξέρει.</p>
+      </div>
+    </section>
+
+    <!-- ============ 5. ΧΕΡΙ ============ -->
+    <section class="chapter" id="s5" aria-labelledby="h5s">
+      <h2 id="h5s"><span class="num">5</span>Πώς παίζεται ένα χέρι</h2>
+      <p>Ο γύρος αποτελείται από πολλά <strong>χέρια</strong> (tricks). Ένα χέρι είναι μια μικρή «μάχη» φύλλων. Ξεκινά ο παίκτης με το Mah Jong· στα επόμενα ξεκινά όποιος κέρδισε το προηγούμενο.</p>
+      <ol class="steps">
+        <li>Ο πρώτος παίκτης <strong>παίζει έναν συνδυασμό</strong> (ένα φύλλο, ένα ζευγάρι, μια σκάλα και ούτω καθεξής. Οι συνδυασμοί εξηγούνται στην ενότητα 6).</li>
+        <li>Ο επόμενος προς τα δεξιά έχει δύο επιλογές: <strong>περνά</strong> (pass) ή <strong>παίζει</strong> συνδυασμό <strong>του ίδιου τύπου και με το ίδιο πλήθος φύλλων</strong>, αλλά <strong>μεγαλύτερης αξίας</strong> από τον προηγούμενο.</li>
+        <li>Έτσι συνεχίζει ο κύκλος. Όποιος περάσει μπορεί να ξαναπαίξει αργότερα στο ίδιο χέρι, αρκεί να έπαιξε κάποιος άλλος ενδιάμεσα.</li>
+        <li>Όταν και οι <strong>τρεις</strong> άλλοι περάσουν στη σειρά, ο τελευταίος που έπαιξε <strong>παίρνει όλα τα φύλλα του χεριού</strong> (τα βάζει στη στοίβα του, κλειστά) και <strong>ξεκινά το επόμενο χέρι</strong> με όποιον συνδυασμό θέλει.</li>
+      </ol>
+
+      <figure>
+        <svg class="diagram" viewBox="0 0 540 450" role="img" aria-labelledby="fig5t fig5d" style="max-width:560px">
+          <title id="fig5t">Ροή ενός χεριού</title>
+          <desc id="fig5d">Ο πρώτος παίζει συνδυασμό. Ο επόμενος περνά ή παίζει μεγαλύτερο του ίδιου τύπου. Αν όχι τρεις συνεχόμενοι πάσο, ο κύκλος συνεχίζεται. Αν ναι, ο τελευταίος που έπαιξε παίρνει το χέρι και ξεκινά το επόμενο.</desc>
+          <defs><marker id="ar5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#0a3f2f"/></marker></defs>
+          <rect x="30" y="10" width="420" height="72" rx="14" fill="#e5f1ec" stroke="#0f5a43" stroke-width="2"/>
+          <text x="240" y="40" text-anchor="middle" font-size="16" font-weight="700" fill="#0a3f2f">1 · Ο πρώτος παίζει έναν συνδυασμό</text>
+          <text x="240" y="62" text-anchor="middle" font-size="13" fill="#333">π.χ. ένα ζευγάρι 6</text>
+          <path d="M240 82 V118" stroke="#0a3f2f" stroke-width="3" marker-end="url(#ar5)"/>
+          <rect x="30" y="120" width="420" height="82" rx="14" fill="#faf6e8" stroke="#b88a1e" stroke-width="2"/>
+          <text x="240" y="148" text-anchor="middle" font-size="16" font-weight="700" fill="#7a5a0c">2 · Ο επόμενος παίκτης</text>
+          <text x="240" y="170" text-anchor="middle" font-size="13" fill="#333">περνά (pass)  ή  παίζει ίδιου τύπου και μεγαλύτερο</text>
+          <text x="240" y="188" text-anchor="middle" font-size="13" fill="#333">(μόνο ζευγάρι πάνω σε ζευγάρι, ψηλότερο από το προηγούμενο)</text>
+          <path d="M240 202 V238" stroke="#0a3f2f" stroke-width="3" marker-end="url(#ar5)"/>
+          <rect x="30" y="240" width="420" height="72" rx="14" fill="#fff" stroke="#0f5a43" stroke-width="2"/>
+          <text x="240" y="268" text-anchor="middle" font-size="16" font-weight="700" fill="#0a3f2f">3 · Πέρασαν και οι 3 άλλοι στη σειρά;</text>
+          <text x="240" y="290" text-anchor="middle" font-size="13" fill="#333">(δηλαδή κανείς δεν μπόρεσε ή δεν θέλησε να νικήσει)</text>
+          <path d="M450 276 H500 V161 H452" fill="none" stroke="#0a3f2f" stroke-width="3" marker-end="url(#ar5)"/>
+          <text x="462" y="226" font-size="15" font-weight="700" fill="#8e1b2c">όχι</text>
+          <path d="M240 312 V348" stroke="#0a3f2f" stroke-width="3" marker-end="url(#ar5)"/>
+          <text x="256" y="336" font-size="14" font-weight="700" fill="#0f5a43">ναι</text>
+          <rect x="30" y="350" width="420" height="90" rx="14" fill="#0f5a43"/>
+          <text x="240" y="380" text-anchor="middle" font-size="16" font-weight="700" fill="#f6e7b4">4 · Ο τελευταίος που έπαιξε παίρνει το χέρι</text>
+          <text x="240" y="402" text-anchor="middle" font-size="13" fill="#fff">βάζει τα φύλλα στη στοίβα του και</text>
+          <text x="240" y="420" text-anchor="middle" font-size="13" fill="#fff">ξεκινά το επόμενο χέρι με ό,τι θέλει</text>
+        </svg>
+        <figcaption><b>Σχήμα 5.</b> Η ροή ενός χεριού, από την πρώτη κίνηση ώς την παραλαβή της στοίβας.</figcaption>
+      </figure>
+
+      <h3>Ένα χέρι, βήμα βήμα</h3>
+      <p>Οι παίκτες με τη σειρά που παίζουν είναι: Νότος, Ανατολή, Βορράς, Δύση (προς τα δεξιά).</p>
+      <figure>
+        <div class="ex rows">
+          <div class="item"><span class="lbl">1. Νότος ξεκινά με ζευγάρι 6</span><div class="hand" data-cards="j6 p6" data-size="sm"></div></div>
+          <div class="item"><span class="lbl">2. Ανατολή παίζει μεγαλύτερο ζευγάρι: ζευγάρι 9</span><div class="hand" data-cards="s9 w9" data-size="sm"></div></div>
+          <div class="item"><span class="lbl">3. Βορράς περνά</span></div>
+          <div class="item"><span class="lbl">4. Δύση νικά με ζευγάρι Βασιλιάδες</span><div class="hand" data-cards="jK pK" data-size="sm"></div></div>
+          <div class="item"><span class="lbl">5. Νότος περνά · Ανατολή περνά · Βορράς περνά</span></div>
+          <div class="item"><span class="lbl"><b>Τρεις πέρασαν στη σειρά: ο Δύση παίρνει τα 6 φύλλα και ξεκινά το επόμενο χέρι.</b></span></div>
+        </div>
+        <figcaption><b>Σχήμα 6.</b> Ένα ολόκληρο χέρι. Όποιος παίζει πάνω σε ζευγάρι πρέπει να παίξει ζευγάρι.</figcaption>
+      </figure>
+      <div class="callout important">
+        <span class="ct">Σημαντικό</span>
+        <p>Αν σε ένα χέρι έχουν παιχτεί μόνο μονά φύλλα, μπορείς να νικήσεις μόνο με ένα μονό φύλλο, ανώτερο από το τελευταίο. Δεν μπορείς να «πας πάνω» με ζευγάρι. Η μόνη εξαίρεση είναι οι bombs (ενότητα 6).</p>
+      </div>
+    </section>
+
+    <!-- ============ 6. ΣΥΝΔΥΑΣΜΟΙ ============ -->
+    <section class="chapter" id="s6" aria-labelledby="h6s">
+      <h2 id="h6s"><span class="num">6</span>Οι συνδυασμοί και οι bombs</h2>
+      <p>Σε κάθε χέρι παίζεις έναν από τους παρακάτω συνδυασμούς. Για να νικήσεις, παίζεις <strong>τον ίδιο συνδυασμό με το ίδιο πλήθος φύλλων και μεγαλύτερη αξία</strong>. Το χρώμα των φύλλων δεν μετράει, εκτός από τις bombs με σκάλα.</p>
+
+      <div class="combo">
+        <h4>Μονό <span class="en">(Single)</span></h4>
+        <p>Ένα φύλλο. Νικιέται από μονό μεγαλύτερης αξίας.</p>
+        <div class="hand" data-cards="p9" data-label="Μονό: ένα εννιάρι"></div>
+      </div>
+
+      <div class="combo">
+        <h4>Ζευγάρι <span class="en">(Pair)</span></h4>
+        <p>Δύο φύλλα ίδιας αξίας, σε οποιαδήποτε χρώματα.</p>
+        <div class="hand" data-cards="j8 s8" data-label="Ζευγάρι οχτάρια"></div>
+      </div>
+
+      <div class="combo">
+        <h4>Τριάδα <span class="en">(Triple)</span></h4>
+        <p>Τρία φύλλα ίδιας αξίας.</p>
+        <div class="hand" data-cards="j6 p6 w6" data-label="Τριάδα εξάρια"></div>
+      </div>
+
+      <div class="combo">
+        <h4>Full House</h4>
+        <p>Μια τριάδα και ένα ζευγάρι μαζί, 5 φύλλα. Δύο full house συγκρίνονται από την <strong>τριάδα</strong> τους, το ζευγάρι δεν μετράει στη σύγκριση.</p>
+        <div class="hand" data-cards="j9 p9 s9 | w4 j4" data-label="Full house: τριάδα εννιάρια με ζευγάρι τεσσάρια"></div>
+      </div>
+
+      <div class="combo">
+        <h4>Διαδοχικά ζευγάρια <span class="en">(Pair sequence)</span></h4>
+        <p>Δύο ή περισσότερα ζευγάρια με διαδοχικές αξίες, χωρίς κενό. Για να νικήσεις, παίζεις το ίδιο πλήθος ζευγαριών με ψηλότερο τελευταίο ζευγάρι.</p>
+        <div class="hand" data-cards="j5 p5 | s6 w6 | j7 p7" data-size="sm" data-label="Τρία διαδοχικά ζευγάρια: 5, 6, 7"></div>
+      </div>
+
+      <div class="combo">
+        <h4>Σκάλα <span class="en">(Straight)</span></h4>
+        <p>Πέντε ή περισσότερα φύλλα με διαδοχικές αξίες, σε οποιαδήποτε χρώματα. Για να νικήσεις, παίζεις σκάλα <strong>ίδιου μήκους</strong> με ψηλότερο τελευταίο φύλλο. Ο Άσσος είναι πάντα ο ψηλός. Η σκάλα δεν «περιτυλίγεται» (δεν υπάρχει Ω-Α-2).</p>
+        <div class="hand" data-cards="j4 p5 s6 w7 j8" data-label="Σκάλα από το 4 ως το 8"></div>
+        <div class="hand" data-cards="MJ s2 w3 p4 j5" data-label="Σκάλα με Mah Jong ως 1"></div>
+        <p style="margin-top:.5em"><span class="ok">Σωστό</span> Με το Mah Jong ως 1 ξεκινάει η μικρότερη δυνατή σκάλα (1-2-3-4-5). <span class="no">Λάθος</span> 4 φύλλα, ή Άσσος-2-3-4-5.</p>
+        <div class="hand" data-cards="~j9 ~p10 ~sJ ~wQ" data-size="sm" data-label="Λάθος: μόνο τέσσερα φύλλα"></div>
+      </div>
+
+      <h3>Ο Φοίνικας μέσα στους συνδυασμούς</h3>
+      <p>Ο Φοίνικας συμπληρώνει ό,τι λείπει από ζευγάρι, τριάδα, full house, διαδοχικά ζευγάρια και σκάλα. Δεν μπορεί να αντικαταστήσει Mah Jong, Σκύλο ή Δράκο και δεν μπαίνει σε bomb.</p>
+      <div class="ex">
+        <div class="item"><div class="hand" data-cards="s7 PHX=7" data-size="sm"></div><span class="lbl">Ζευγάρι 7 (με Φοίνικα)</span></div>
+        <div class="item"><div class="hand" data-cards="j3 p4 PHX=5 w6 s7" data-size="sm"></div><span class="lbl">Σκάλα 3-7 (Φοίνικας ως 5)</span></div>
+        <div class="item"><div class="hand" data-cards="jQ pQ sQ | w8 PHX=8" data-size="sm"></div><span class="lbl">Full house: τριάδα Ντάμες + ζευγάρι 8</span></div>
+      </div>
+
+      <h3>Bombs <span class="en">(βόμβες)</span></h3>
+      <p>Οι bombs είναι οι ισχυρότεροι συνδυασμοί. Υπάρχουν δύο είδη:</p>
+      <div class="combo" style="border-color:var(--red)">
+        <h4>Bomb 1 · Τετράδα <span class="en">(Four of a kind)</span></h4>
+        <p>Τέσσερα φύλλα ίδιας αξίας, ένα από κάθε χρώμα.</p>
+        <div class="hand" data-cards="j10 p10 s10 w10" data-label="Τετράδα δεκάρια"></div>
+      </div>
+      <div class="combo" style="border-color:var(--red)">
+        <h4>Bomb 2 · Σκάλα ίδιου χρώματος <span class="en">(Straight flush)</span></h4>
+        <p>Πέντε ή περισσότερα διαδοχικά φύλλα, όλα στο ίδιο χρώμα.</p>
+        <div class="hand" data-cards="p4 p5 p6 p7 p8" data-label="Σκάλα Παγόδες από το 4 ως το 8"></div>
+      </div>
+      <p>Μια bomb νικά <strong>οποιονδήποτε συνδυασμό που δεν είναι bomb</strong>, ακόμα και τον Δράκο. Εξαίρεση είναι ο Σκύλος, που δεν χτυπιέται. Επίσης, <strong>δεν μπορείς να βάλεις Φοίνικα σε bomb</strong>.</p>
+
+      <h3>Ποια bomb νικά ποια</h3>
+      <figure>
+        <svg class="diagram" viewBox="0 0 520 300" role="img" aria-labelledby="fig7t fig7d">
+          <title id="fig7t">Ιεραρχία συνδυασμών και bombs</title>
+          <desc id="fig7d">Από τον ισχυρότερο στον πιο αδύναμο: σκάλα ίδιου χρώματος, τετράδα, Δράκος, κανονικοί συνδυασμοί.</desc>
+          <g text-anchor="middle">
+            <rect x="90" y="8" width="340" height="62" rx="12" fill="#8e1b2c"/>
+            <text x="260" y="34" fill="#fff" font-size="14" font-weight="700">1 · ΣΚΑΛΑ ΙΔΙΟΥ ΧΡΩΜΑΤΟΣ (bomb)</text>
+            <text x="260" y="55" fill="#fbd9dc" font-size="12">μακρύτερη νικά · ίδιο μήκος: ψηλότερη νικά</text>
+            <rect x="60" y="78" width="400" height="62" rx="12" fill="#b0261c"/>
+            <text x="260" y="104" fill="#fff" font-size="14" font-weight="700">2 · ΤΕΤΡΑΔΑ (bomb)</text>
+            <text x="260" y="125" fill="#fbd9dc" font-size="12">ψηλότερη τετράδα νικά · ηττάται από κάθε σκάλα χρώματος</text>
+            <rect x="30" y="148" width="460" height="62" rx="12" fill="#b88a1e"/>
+            <text x="260" y="174" fill="#fff" font-size="14" font-weight="700">3 · ΔΡΑΚΟΣ (μονός)</text>
+            <text x="260" y="195" fill="#fff4d6" font-size="12">νικά κάθε άλλο μονό φύλλο · μόνο bomb τον χτυπά</text>
+            <rect x="0" y="218" width="520" height="72" rx="12" fill="#0f5a43"/>
+            <text x="260" y="244" fill="#fff" font-size="14" font-weight="700">4 · ΥΠΟΛΟΙΠΟΙ ΣΥΝΔΥΑΣΜΟΙ</text>
+            <text x="260" y="265" fill="#d6efe5" font-size="12">ίδιος τύπος και πλήθος φύλλων, μεγαλύτερη αξία</text>
+            <text x="260" y="281" fill="#d6efe5" font-size="12">(Φοίνικας μονός: +0,5 πάνω από το προηγούμενο φύλλο)</text>
+          </g>
+        </svg>
+        <figcaption><b>Σχήμα 7.</b> Η ιεραρχία. Ό,τι είναι ψηλότερα νικά ό,τι είναι χαμηλότερα. Μια τετράδα νικά ισχυρότερη τετράδα μόνο αν έχει ψηλότερη αξία.</figcaption>
+      </figure>
+
+      <h3>Οι bombs παίζονται και εκτός σειράς</h3>
+      <p>Αυτό κάνει τις bombs ξεχωριστές: μπορείς να τις παίξεις <strong>οποιαδήποτε στιγμή</strong>, ακόμη κι αν δεν είναι η σειρά σου. Πρέπει όμως πρώτα να δοθεί η ευκαιρία στον παίκτη που έχει τη σειρά του να παίξει (δεν μπορείς να «κόψεις» πριν προλάβει να παίξει ή να πει πάσο). Μετά τη bomb σου το χέρι συνεχίζεται κανονικά από τον παίκτη που κάθεται δεξιά σου. Αν οι τρεις άλλοι περάσουν, κερδίζεις το χέρι.</p>
+      <div class="callout mistake">
+        <span class="ct">Συνηθισμένο λάθος</span>
+        <p>Μια τετράδα <em>δεν</em> είναι «σκάλα». Και η σκάλα με Φοίνικα <em>δεν</em> είναι bomb, ακόμα κι αν όλα τα φύλλα είναι στο ίδιο χρώμα. Για bomb χρειάζονται φυσικά φύλλα.</p>
+      </div>
+    </section>
+
+    <!-- ============ 7. ΕΥΧΗ ============ -->
+    <section class="chapter" id="s7" aria-labelledby="h7s">
+      <h2 id="h7s"><span class="num">7</span>Η ευχή του Mah Jong</h2>
+      <p>Όποιος παίζει το Mah Jong (μόνο του ή μέσα σε σκάλα) μπορεί να κάνει μια <strong>ευχή (wish)</strong>: να ονομάσει δυνατά ένα νούμερο από <strong>2 μέχρι Άσσο</strong>. Δεν μπορεί να ζητήσει ειδικό φύλλο.</p>
+      <div class="hand" data-cards="MJ s2 w3 p4 j5" data-label="Σκάλα με Mah Jong που συνοδεύεται από ευχή"></div>
+      <h3>Πώς λειτουργεί</h3>
+      <ol class="steps">
+        <li>Ο παίκτης λέει, για παράδειγμα: «ευχή: εφτά».</li>
+        <li>Όταν έρθει η σειρά ενός παίκτη που έχει φυσικό 7 και μπορεί να το παίξει νόμιμα σε αυτό το χέρι, <strong>πρέπει να παίξει έναν συνδυασμό που το περιέχει</strong>. Αν δεν έχει 7 ή δεν μπορεί να το παίξει νόμιμα, παίζει ή περνά κανονικά.</li>
+        <li>Η ευχή <strong>μένει ενεργή</strong> μέχρι να παιχτεί ένα 7, από οποιονδήποτε. Μετά λήγει.</li>
+      </ol>
+      <div class="callout important">
+        <span class="ct">Σημαντικό</span>
+        <ul style="margin:.3em 0 0">
+          <li>Υποχρεούσαι να το παίξεις μόνο αν υπάρχει έγκυρος συνδυασμός που το περιέχει και νικά το χέρι. Μπορείς να διαλέξεις ποιον συνδυασμό (π.χ. το 7 μέσα σε μια σκάλα), αρκεί να είναι έγκυρος εκείνη τη στιγμή.</li>
+          <li>Ο Φοίνικας δεν υποκαθιστά το φυσικό 7. Μπορεί όμως να σε βοηθήσει να φτιάξεις τον συνδυασμό που περιέχει το πραγματικό 7.</li>
+          <li>Αν έχεις bomb, μπορείς να την παίξεις και η ευχή μένει όπως ήταν. Αν η bomb περιέχει το 7, η ευχή εκπληρώνεται.</li>
+        </ul>
+      </div>
+      <div class="callout tip">
+        <span class="ct">Συμβουλή</span>
+        <p>Το σωστό νούμερο είναι αυτό που ενοχλεί τους αντιπάλους, όχι εσένα. Αν ξέρεις ότι δεν έχεις κανένα Άσσο στα χέρια σου, η ευχή «Άσσος» αναγκάζει κάποιον να ξεφορτωθεί τον δικό του νωρίς. Αν πάλι δεν σε νοιάζει, μπορείς και να μην κάνεις ευχή.</p>
+      </div>
+    </section>
+
+    <!-- ============ 8. ΤΕΛΟΣ ΓΥΡΟΥ ============ -->
+    <section class="chapter" id="s8" aria-labelledby="h8s">
+      <h2 id="h8s"><span class="num">8</span>Τέλος γύρου</h2>
+      <p>Όποιος παίξει το τελευταίο του φύλλο <strong>βγαίνει</strong> από τον γύρο και δεν παίζει άλλο. Οι υπόλοιποι συνεχίζουν. Ο γύρος τελειώνει όταν <strong>βγουν οι τρεις</strong> από τους τέσσερις. Η σειρά εξόδου έχει σημασία:</p>
+      <div class="ex">
+        <div class="item center"><span class="chip pos">1ος</span><span class="lbl">Βγήκε πρώτος</span></div>
+        <div class="item center"><span class="chip">2ος</span><span class="lbl">Βγήκε δεύτερος</span></div>
+        <div class="item center"><span class="chip">3ος</span><span class="lbl">Βγήκε τρίτος</span></div>
+        <div class="item center"><span class="chip neg">Τελευταίος</span><span class="lbl">Έμεινε με φύλλα</span></div>
+      </div>
+      <h3>Τι γίνεται με τον τελευταίο</h3>
+      <ul>
+        <li>Τα <strong>χέρια που έχει κερδίσει</strong> (η στοίβα του) τα δίνει στον <strong>πρώτο που βγήκε</strong>.</li>
+        <li>Τα <strong>φύλλα που του έμειναν στο χέρι</strong> τα δίνει στους <strong>αντιπάλους του</strong> (η ομάδα του πρώτου παίρνει τους πόντους τους).</li>
+        <li>Μετά μετράτε τους πόντους όλων όπως εξηγείται στην ενότητα 9.</li>
+      </ul>
+      <p>Όταν ο τρίτος παίκτης βγαίνει, παίρνει και το τελευταίο χέρι (εκτός αν το κέρδισε με Δράκο, που πρέπει να δοθεί σε αντίπαλο).</p>
+
+      <h3>Η διπλή νίκη (1-2)</h3>
+      <p>Αν <strong>οι δύο συμπαίκτες βγουν πρώτος και δεύτερος</strong>, ο γύρος τελειώνει αμέσως. Η ομάδα παίρνει <strong>200 πόντους</strong> και οι αντίπαλοι 0. <strong>Δεν μετράτε κανένα φύλλο.</strong> Οι δηλώσεις Tichu και Grand Tichu κρίνονται κανονικά (ισχύουν επιπλέον).</p>
+      <div class="callout tip">
+        <span class="ct">Συμβουλή</span>
+        <p>Αν ο συμπαίκτης σου είναι κοντά στο να βγει, βοήθησέ τον: μην παίρνεις εσύ τα χέρια που χρειάζεται. Η διπλή νίκη (200) αξίζει περισσότερο από το να βγεις εσύ πρώτος.</p>
+      </div>
+      <figure>
+        <div class="ex">
+          <div class="item center"><div class="hand" data-cards="jA pA" data-size="sm"></div><span class="lbl">Νότος: 1ος</span></div>
+          <div class="item center"><div class="hand" data-cards="sK wK" data-size="sm"></div><span class="lbl">Βορράς: 2ος</span></div>
+          <div class="item center"><span class="chip pos" style="font-size:1rem">ΟΜΑΔΑ Α: +200 πόντοι</span><span class="lbl">Η ομάδα Β παίρνει 0. Τέλος γύρου αμέσως.</span></div>
+        </div>
+        <figcaption><b>Σχήμα 8.</b> Διπλή νίκη: δύο συμπαίκτες στις δύο πρώτες θέσεις.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ 9. ΒΑΘΜΟΛΟΓΙΑ ============ -->
+    <section class="chapter newpage" id="s9" aria-labelledby="h9s">
+      <h2 id="h9s"><span class="num">9</span>Βαθμολογία</h2>
+      <p>Δεν αξίζουν όλα τα φύλλα πόντους. Αυτά που αξίζουν είναι λίγα, και σε κάθε γύρο υπάρχουν <strong>ακριβώς 100 πόντοι</strong> συνολικά.</p>
+      <div class="scroll">
+      <table>
+        <thead><tr><th>Φύλλο</th><th class="num">Αξία κάθε φύλλου</th><th class="num">Πλήθος</th><th class="num">Σύνολο</th></tr></thead>
+        <tbody>
+          <tr><td>Βασιλιάς (K)</td><td class="num">10</td><td class="num">4</td><td class="num">40</td></tr>
+          <tr><td>Δεκάρι (10)</td><td class="num">10</td><td class="num">4</td><td class="num">40</td></tr>
+          <tr><td>Πεντάρι (5)</td><td class="num">5</td><td class="num">4</td><td class="num">20</td></tr>
+          <tr><td>Δράκος</td><td class="num pos">+25</td><td class="num">1</td><td class="num">+25</td></tr>
+          <tr><td>Φοίνικας</td><td class="num neg">−25</td><td class="num">1</td><td class="num">−25</td></tr>
+          <tr><td>Όλα τα υπόλοιπα (συμπεριλαμβανομένων Mah Jong και Σκύλου)</td><td class="num">0</td><td class="num">–</td><td class="num">0</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="3">Σύνολο ανά γύρο (40 + 40 + 20 + 25 − 25)</td><td class="num">100</td></tr></tfoot>
+      </table>
+      </div>
+
+      <h3>Πώς βγαίνει το σκορ ενός γύρου</h3>
+      <ol class="steps">
+        <li>Ο τελευταίος δίνει τα χέρια του στον πρώτο και τα φύλλα στο χέρι του στους αντιπάλους (ενότητα 8).</li>
+        <li>Κάθε ομάδα αθροίζει τους πόντους των φύλλων που κέρδισε.</li>
+        <li>Προσθέτεις ή αφαιρείς τα <strong>Tichu (±100)</strong> και <strong>Grand Tichu (±200)</strong> όσων έκαναν δήλωση.</li>
+        <li>Αν έγινε διπλή νίκη, η ομάδα παίρνει απλά 200 (και τα Tichu πάνω σε αυτό).</li>
+      </ol>
+
+      <h3>Πλήρες παράδειγμα</h3>
+      <p>Η Ομάδα Α είναι ο <strong>Νότος και ο Βορράς</strong>, η Ομάδα Β ο <strong>Ανατολή και ο Δύση</strong>. Ο Νότος είχε δηλώσει <strong>Tichu</strong> και ο Δύση <strong>Grand Tichu</strong>. Ο γύρος τελείωσε με σειρά εξόδου: <strong>1. Νότος, 2. Ανατολή, 3. Βορράς, 4. Δύση</strong>. Οι στοίβες των χεριών ήταν:</p>
+      <div class="scroll">
+      <table>
+        <thead><tr><th>Παίκτης (ομάδα)</th><th>Τι έχει στη στοίβα του</th><th class="num">Πόντοι</th></tr></thead>
+        <tbody>
+          <tr><td>Νότος (Α)</td><td>Βασιλιάς, δύο δεκάρια, ένα πεντάρι</td><td class="num">10 + 20 + 5 = 35</td></tr>
+          <tr><td>Ανατολή (Β)</td><td>Δράκος (δόθηκε σε αυτόν από τον Νότο ή Βορρά αφού κέρδισαν χέρι), ένα πεντάρι</td><td class="num">25 + 5 = 30</td></tr>
+          <tr><td>Βορράς (Α)</td><td>Τρεις Βασιλιάδες, ένα δεκάρι, ένα πεντάρι, ο Φοίνικας</td><td class="num">30 + 10 + 5 − 25 = 20</td></tr>
+          <tr><td>Δύση (Β)</td><td>Ένα πεντάρι</td><td class="num">5</td></tr>
+          <tr><td>Φύλλα που έμειναν στον Δύση</td><td>Ένα δεκάρι</td><td class="num">10</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="2">Σύνολο (35 + 30 + 20 + 5 + 10)</td><td class="num">100</td></tr></tfoot>
+      </table>
+      </div>
+      <p>Ο Δύση είναι ο τελευταίος, άρα:</p>
+      <ul>
+        <li>Η στοίβα του (5 πόντοι) πηγαίνει στον πρώτο που βγήκε, τον <strong>Νότο</strong> (Ομάδα Α).</li>
+        <li>Το δεκάρι που του έμεινε στο χέρι πηγαίνει στους <strong>αντιπάλους του</strong> (Ομάδα Α).</li>
+      </ul>
+      <div class="scroll">
+      <table>
+        <thead><tr><th></th><th class="num">Ομάδα Α (Νότος + Βορράς)</th><th class="num">Ομάδα Β (Ανατολή + Δύση)</th></tr></thead>
+        <tbody>
+          <tr><td>Στοίβες χεριών</td><td class="num">35 + 5 (από Δύση) + 20 = 60</td><td class="num">30</td></tr>
+          <tr><td>Φύλλα στο χέρι του τελευταίου</td><td class="num">+10</td><td class="num">0</td></tr>
+          <tr><td>Πόντοι φύλλων</td><td class="num">70</td><td class="num">30</td></tr>
+          <tr><td>Tichu του Νότου (βγήκε 1ος)</td><td class="num pos">+100</td><td class="num">–</td></tr>
+          <tr><td>Grand Tichu του Δύση (βγήκε τελευταίος)</td><td class="num">–</td><td class="num neg">−200</td></tr>
+        </tbody>
+        <tfoot><tr><td>Σκορ του γύρου</td><td class="num">70 + 100 = 170</td><td class="num">30 − 200 = −170</td></tr></tfoot>
+      </table>
+      </div>
+      <div class="callout important">
+        <span class="ct">Σημαντικό</span>
+        <p>Ένα αποτυχημένο Grand Tichu κοστίζει περισσότερο από όσα κερδίζονται σε πολλούς γύρους με απλούς πόντους. Γι' αυτό δηλώνεται μόνο με πολύ ισχυρά 8 φύλλα.</p>
+      </div>
+    </section>
+
+    <!-- ============ 10. ΣΤΡΑΤΗΓΙΚΗ ============ -->
+    <section class="chapter newpage" id="s10" aria-labelledby="h10s">
+      <h2 id="h10s"><span class="num">10</span>Στρατηγική για αρχάριους</h2>
+      <p>Δεν χρειάζεται να τα ξέρεις όλα από την πρώτη βραδιά. Αυτές οι συμβουλές αρκούν για να παίζετε σωστά.</p>
+      <ol class="steps tips">
+        <li><strong>Μην βιάζεσαι με το Grand Tichu.</strong> Δήλωσέ το μόνο με πολλά ισχυρά φύλλα στα πρώτα 8 (δύο Άσσους, Δράκο ή Φοίνικα, ή bomb). Αν αμφιβάλλεις, μην το κάνεις.</li>
+        <li><strong>Το Tichu θέλει έλεγχο.</strong> Δήλωσε το όταν έχεις 2 ή 3 «νικητές» (Άσσοι, Δράκος, Φοίνικας, bomb) και μπορείς να ξεφορτωθείς τα χαμηλά σου φύλλα σε ζευγάρια ή σκάλες.</li>
+        <li><strong>Ξεφορτώσου τα χαμηλά φύλλα νωρίς.</strong> Τα 2 και 3 ως μονά φύλλα είναι δύσκολο να χαθούν στο τέλος. Παίξε τα όταν μπορείς, μέσα σε σκάλα ή ζευγάρι.</li>
+        <li><strong>Στην ανταλλαγή δώσε τα χειρότερα στους αντιπάλους</strong> (χαμηλά, χωρίς συνδυασμούς) και κάτι καλό στον συμπαίκτη. Αν ξέρεις ότι έχει δηλώσει Tichu, μπορείς να του δώσεις Άσσο.</li>
+        <li><strong>Μην δίνεις ποτέ τον Φοίνικα ή τον Δράκο στους αντιπάλους.</strong> Αν τους έχεις, κράτα τους ή δώσε τους στον συμπαίκτη.</li>
+        <li><strong>Ο Σκύλος είναι δώρο.</strong> Κράτα τον για την ώρα που ο συμπαίκτης σου έχει δηλώσει Tichu: του δίνει τον έλεγχο χωρίς να ξοδέψεις φύλλο με αξία.</li>
+        <li><strong>Κράτα μια bomb για την κρίσιμη στιγμή:</strong> για να σταματήσεις έναν αντίπαλο που πάει να βγει με Tichu ή για να χτυπήσεις τον Δράκο που πάει να κερδίσει.</li>
+        <li><strong>Πρόσεξε τον αντίπαλο με Tichu.</strong> Αν ένας αντίπαλος έχει δηλώσει και έχει λίγα φύλλα, μην του αφήνεις εύκολα χέρια. Το να τον κόψεις αξίζει ακόμα και αν χάσεις ένα καλό φύλλο.</li>
+        <li><strong>Μέτρα τα μεγάλα φύλλα.</strong> Κράτα στο μυαλό σου τι έχει παιχτεί: Άσσους, Δράκο, Φοίνικα και bombs. Έτσι ξέρεις πότε το φύλλο σου είναι πια το ψηλότερο.</li>
+        <li><strong>Παίξτε ως ομάδα.</strong> Μην κόβεις τον συμπαίκτη σου χωρίς λόγο. Αν εκείνος παίζει ψηλά, συνήθως είναι για να βγει. Αφήστον και σκέψου τη διπλή νίκη (200 πόντοι).</li>
+      </ol>
+    </section>
+
+    <!-- ============ 11. ΓΡΗΓΟΡΗ ΑΝΑΦΟΡΑ ============ -->
+    <section class="chapter newpage cheatsheet" id="s11" aria-labelledby="h11s">
+      <h2 id="h11s"><span class="num">11</span>Γρήγορη αναφορά</h2>
+      <div class="cheat">
+        <div class="box">
+          <h4>Συνδυασμοί</h4>
+          <table>
+            <thead><tr><th>Όνομα</th><th>Φύλλα</th><th>Νικά με</th></tr></thead>
+            <tbody>
+              <tr><td>Μονό</td><td>1</td><td>μεγαλύτερο μονό</td></tr>
+              <tr><td>Ζευγάρι</td><td>2 ίδια</td><td>ψηλότερο ζευγάρι</td></tr>
+              <tr><td>Τριάδα</td><td>3 ίδια</td><td>ψηλότερη τριάδα</td></tr>
+              <tr><td>Full House</td><td>3 + 2</td><td>ψηλότερη τριάδα</td></tr>
+              <tr><td>Διαδ. ζευγάρια</td><td>2+ ζευγάρια</td><td>ίδιο πλήθος, ψηλότερο</td></tr>
+              <tr><td>Σκάλα</td><td>5+ διαδοχικά</td><td>ίδιο μήκος, ψηλότερη</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box">
+          <h4>Bombs (παίζονται και εκτός σειράς)</h4>
+          <ul class="mini">
+            <li><strong>Τετράδα</strong> ίδιας αξίας.</li>
+            <li><strong>Σκάλα ίδιου χρώματος</strong> 5+ φύλλα.</li>
+            <li>Νικούν ό,τι δεν είναι bomb (και τον Δράκο), όχι τον Σκύλο.</li>
+            <li>Σκάλα χρώματος νικά τετράδα. Μακρύτερη νικά. Ίδιο μήκος: ψηλότερη.</li>
+            <li>Δεν μπαίνει Φοίνικας σε bomb.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h4>Ειδικά φύλλα</h4>
+          <div class="hand" data-cards="MJ DOG PHX DRG" data-size="sm"></div>
+          <ul class="mini" style="margin-top:6px">
+            <li><strong>Mah Jong</strong>: αξία 1, ξεκινά ο κάτοχος, ευχή 2–Α.</li>
+            <li><strong>Σκύλος</strong>: μόνο στην αρχή του χεριού, δίνει τη σειρά στον συμπαίκτη.</li>
+            <li><strong>Φοίνικας</strong>: τζόκερ (όχι σε bomb). Μονός: +0,5. Ξεκίνημα: 1,5. −25.</li>
+            <li><strong>Δράκος</strong>: ισχυρότερο μονό, +25. Αν κερδίσει, το χέρι δίνεται σε αντίπαλο.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h4>Πόντοι</h4>
+          <table>
+            <tbody>
+              <tr><td>Βασιλιάς, Δεκάρι</td><td class="num">10</td></tr>
+              <tr><td>Πεντάρι</td><td class="num">5</td></tr>
+              <tr><td>Δράκος</td><td class="num pos">+25</td></tr>
+              <tr><td>Φοίνικας</td><td class="num neg">−25</td></tr>
+              <tr><td>Σύνολο ανά γύρο</td><td class="num"><b>100</b></td></tr>
+              <tr><td>Tichu / Grand Tichu</td><td class="num">±100 / ±200</td></tr>
+              <tr><td>Διπλή νίκη 1-2</td><td class="num">200</td></tr>
+              <tr><td>Στόχος παιχνιδιού</td><td class="num">1000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box" style="grid-column:1/-1">
+          <h4>Ανατομία ενός γύρου</h4>
+          <ol class="mini" style="columns:2;margin:.2em 0 0">
+            <li>8 φύλλα στον καθένα.</li>
+            <li>Απόφαση για Grand Tichu.</li>
+            <li>Άλλα 6 φύλλα (14 συνολικά).</li>
+            <li>Ανταλλαγή: 1 φύλλο σε καθέναν από τους άλλους 3.</li>
+            <li>Ο κάτοχος του Mah Jong ξεκινά. Tichu: πριν παίξεις πρώτο φύλλο.</li>
+            <li>Χέρια: συνδυασμός, πάσο ή μεγαλύτερος του ίδιου τύπου· 3 πάσο = παίρνει ο τελευταίος.</li>
+            <li>Όποιος αδειάσει το χέρι βγαίνει. Τέλος όταν μείνει ένας.</li>
+            <li>Ο τελευταίος δίνει χέρια στον 1ο, φύλλα στους αντιπάλους. Μέτρημα.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 12. FAQ ============ -->
+    <section class="chapter" id="s12" aria-labelledby="h12s">
+      <h2 id="h12s"><span class="num">12</span>Συχνές ερωτήσεις και διευκρινίσεις</h2>
+
+      <details class="faq"><summary>Πώς μπαίνει ο Φοίνικας σε σκάλα;</summary>
+        <div class="a">Παίρνει τη θέση οποιουδήποτε νούμερου από 2 μέχρι Άσσο που λείπει, και εσύ λες ποιο. Παράδειγμα: 3, 4, Φοίνικας, 6, 7 είναι σκάλα με τον Φοίνικα ως 5. Δεν μπορεί να είναι Mah Jong (το 1) ούτε να βρίσκεται «πάνω από τον Άσσο». Και ο Φοίνικας σε σκάλα δεν δημιουργεί bomb, ακόμα και αν τα υπόλοιπα φύλλα είναι του ίδιου χρώματος.</div></details>
+
+      <details class="faq"><summary>Τι γίνεται αν παίξω Σκύλο και ο συμπαίκτης μου έχει ήδη βγει;</summary>
+        <div class="a">Το χέρι ξεκινά ο επόμενος παίκτης με τη σειρά μετά τον συμπαίκτη σου. Ο Σκύλος παίζεται πάντα όταν έχεις τη σειρά να ξεκινήσεις και δεν χτυπιέται από bomb.</div></details>
+
+      <details class="faq"><summary>Μπορώ να παίξω bomb πάνω σε bomb;</summary>
+        <div class="a">Ναι, αν η δική σου είναι ισχυρότερη. Μια σκάλα ίδιου χρώματος νικά κάθε τετράδα. Ανάμεσα σε τετράδες νικά η ψηλότερη. Ανάμεσα σε σκάλες χρώματος νικά η μακρύτερη, και αν έχουν το ίδιο μήκος η ψηλότερη.</div></details>
+
+      <details class="faq"><summary>Μπορεί ο Φοίνικας να νικήσει τον Άσσο; Και τον Δράκο;</summary>
+        <div class="a">Τον Άσσο ναι (αξίζει «Άσσος + 0,5»). Τον Δράκο όχι. Αν ο Φοίνικας ξεκινά το χέρι μόνος του, αξίζει 1,5 και τον νικά οποιοδήποτε 2 ή μεγαλύτερο μονό φύλλο.</div></details>
+
+      <details class="faq"><summary>Μπορώ να ξαναπαίξω στο ίδιο χέρι αφού πέρασα;</summary>
+        <div class="a">Ναι, αρκεί να έπαιξε κάποιος άλλος ανάμεσα. Αν όμως οι άλλοι τρεις περάσουν στη σειρά, το χέρι σου ανήκει και δεν παίζεις πάνω στο δικό σου φύλλο. Εξαίρεση είναι η bomb.</div></details>
+
+      <details class="faq"><summary>Δήλωσα Tichu αλλά ο συμπαίκτης μου βγήκε πρώτος. Τι γίνεται;</summary>
+        <div class="a">Το Tichu κρίνεται μόνο για αυτόν που το δήλωσε. Αν βγεις δεύτερος, η δήλωση αποτυγχάνει (−100). Ο συμπαίκτης σου δεν «κερδίζει» τη δήλωσή σου. Αν πάντως βγήκατε 1-2, παίρνετε και τα 200 της διπλής νίκης.</div></details>
+
+      <details class="faq"><summary>Μετράνε τα Tichu όταν γίνει διπλή νίκη;</summary>
+        <div class="a">Ναι. Στη διπλή νίκη η ομάδα παίρνει 200 πόντους χωρίς μέτρημα φύλλων, και οι δηλώσεις Tichu/Grand Tichu προστίθενται ή αφαιρούνται κανονικά.</div></details>
+
+      <details class="faq"><summary>Η ευχή λήγει αν δεν υπάρχει στο παιχνίδι ο αριθμός που ζήτησα;</summary>
+        <div class="a">Μπορείς να ζητήσεις νούμερο που έχει ήδη παιχτεί ολόκληρο. Τότε η ευχή δεν δεσμεύει κανέναν. Σε κάθε άλλη περίπτωση μένει ενεργή μέχρι να παιχτεί το νούμερο.</div></details>
+
+      <details class="faq"><summary>Σε ποιον δίνω το χέρι αν κερδίσω με Δράκο;</summary>
+        <div class="a">Σε όποιον αντίπαλο θέλεις εσύ. Αν όμως μια bomb χτυπήσει τον Δράκο, η bomb κερδίζει το χέρι και δεν δίνεται τίποτα.</div></details>
+
+      <details class="faq"><summary>Πότε τελειώνει το παιχνίδι αν και οι δύο ομάδες περάσουν τους 1000;</summary>
+        <div class="a">Συνεχίζετε με νέο γύρο, μέχρι να τελειώσει ένας γύρος με τη μία ομάδα να έχει περισσότερους πόντους από την άλλη (και τουλάχιστον 1000).</div></details>
+
+      <div class="foot">
+        <p>Ανεπίσημος οδηγός, χωρίς σχέση με τους εκδότες του Tichu (Fata Morgana, Abacusspiele). Για το πλήρες επίσημο κείμενο των κανόνων δες τον κανονισμό που περιέχεται στο παιχνίδι σου. Το γερμανικό πρωτότυπο και η αγγλική μετάφραση βρίσκονται στο <a href="https://fatamorgana.ch/fatamorgana/tichu/english-rules" rel="noopener">fatamorgana.ch</a>.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="img/cards.js"></script>
+<script>
+(function () {
+  'use strict';
+  // 1. Κουμπί εκτύπωσης
+  // Back link to the app only when served by it (not when opened by double-click).
+  var al = document.getElementById('app-link');
+  if (al && /^https?:$/.test(location.protocol)) al.hidden = false;
+  var pb = document.getElementById('print-btn');
+  if (pb) pb.addEventListener('click', function () { window.print(); });
+
+  // 2. Μενού περιεχομένων (πλαϊνό + κινητό) από τη λίστα της σελίδας περιεχομένων
+  var links = document.querySelectorAll('#contents ol a');
+  var side = document.getElementById('side-toc'), mob = document.getElementById('mobile-toc');
+  links.forEach(function (a, i) {
+    [side, mob].forEach(function (list) {
+      var li = document.createElement('li');
+      var c = document.createElement('a');
+      c.href = a.getAttribute('href');
+      c.textContent = (i + 1) + '. ' + a.textContent;
+      if (list === mob) c.addEventListener('click', function () { document.querySelector('.mobile-nav').removeAttribute('open'); });
+      li.appendChild(c); list.appendChild(li);
+    });
+  });
+
+  // 3. Επισήμανση ενότητας που διαβάζεται
+  var map = {};
+  document.querySelectorAll('#side-toc a').forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && map[e.target.id]) {
+          Object.keys(map).forEach(function (k) { map[k].classList.remove('active'); });
+          map[e.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    document.querySelectorAll('section.chapter[id]').forEach(function (s) { io.observe(s); });
+  }
+
+  // 4. Φωτογραφίες: αν υπάρχει το αρχείο, εμφανίζεται· αλλιώς μένει το placeholder (μόνο στην οθόνη)
+  document.querySelectorAll('.photo-slot img').forEach(function (img) {
+    var mark = function () { img.parentNode.classList.add('has-photo'); };
+    if (img.complete && img.naturalWidth) mark(); else img.addEventListener('load', mark);
+  });
+
+  // 5. Ανοιχτές ερωτήσεις στην εκτύπωση
+  var faqs = document.querySelectorAll('details.faq');
+  var wasOpen = [];
+  window.addEventListener('beforeprint', function () { faqs.forEach(function (d, i) { wasOpen[i] = d.open; d.open = true; }); });
+  window.addEventListener('afterprint', function () { faqs.forEach(function (d, i) { d.open = !!wasOpen[i]; }); });
+})();
+</script>
+</body>
+</html>

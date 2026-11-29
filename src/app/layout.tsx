@@ -9,7 +9,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Tichu 101",
+  title: "Tichu · Από το μηδέν στο hero",
   description: "Προσωποποιημένη εκπαίδευση στο Tichu με AI coach",
 };
 

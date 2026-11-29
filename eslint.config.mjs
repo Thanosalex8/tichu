@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Static rule book (plain browser JS, not part of the app build).
+    "public/rulebook/**",
   ]),
 ]);
 

@@ -23,3 +23,19 @@ export function playbookBlock(): string {
   cached = block;
   return block;
 }
+
+export type PlaybookChapter = { slug: string; title: string; markdown: string };
+
+/** The reference files as readable chapters for the /playbook pages (read from the same single location). */
+export function playbookChapters(): PlaybookChapter[] {
+  const refsDir = path.join(PLAYBOOK_DIR, "references");
+  return fs
+    .readdirSync(refsDir)
+    .filter((f) => f.endsWith(".md"))
+    .sort()
+    .map((f) => {
+      const markdown = fs.readFileSync(path.join(refsDir, f), "utf8");
+      const heading = markdown.match(/^#\s+(.+)$/m)?.[1] ?? f;
+      return { slug: f.replace(/\.md$/, ""), title: heading.trim(), markdown };
+    });
+}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { loadDrills } from "@/drills";
 
-export const metadata: Metadata = { title: "Drills · Tichu 101" };
+export const metadata: Metadata = { title: "Drills · Tichu" };
 
 const TYPE_LABEL: Record<string, string> = {
   grand_tichu: "Grand Tichu",
@@ -20,7 +20,7 @@ export default function DrillsPage() {
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-8 sm:py-12">
       <header className="flex flex-col gap-2">
         <Link href="/" className="text-sm text-muted hover:text-accent">
-          ← Tichu 101
+          ← Tichu
         </Link>
         <h1 className="text-3xl font-bold tracking-tight">Drills</h1>
         <p className="text-muted">Οι ασκήσεις βασίζονται στα λυμένα παραδείγματα του playbook.</p>

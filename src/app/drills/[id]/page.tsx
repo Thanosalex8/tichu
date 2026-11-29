@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { type ClientDrill, DrillPlayer } from "@/components/DrillPlayer";
 import { loadDrills } from "@/drills";
 
-export const metadata: Metadata = { title: "Drill · Tichu 101" };
+export const metadata: Metadata = { title: "Drill · Tichu" };
 
 export function generateStaticParams() {
   return loadDrills().map((d) => ({ id: d.id }));
@@ -32,7 +32,7 @@ async function DrillContent({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <>
-      <title>{`${d.id} · Tichu 101`}</title>
+      <title>{`${d.id} · Tichu`}</title>
       <span className="self-end font-mono text-xs text-muted">
         {d.id} · {d.tag}
       </span>

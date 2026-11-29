@@ -1,0 +1,72 @@
+/* ===== Εκτύπωση / PDF · A4 ===== */
+@page{
+  size:A4;
+  margin:18mm 16mm;
+  @top-left{content:"Tichu · Ο οδηγός κανόνων";font:600 8.5pt "Inter",sans-serif;color:#7a5a0c;vertical-align:bottom;padding-bottom:4mm}
+  @top-right{content:"";}
+  @bottom-center{content:counter(page);font:600 9pt "Inter",sans-serif;color:#0a3f2f;vertical-align:top;padding-top:4mm}
+}
+@page cover{
+  margin:0;
+  @top-left{content:none}@bottom-center{content:none}
+}
+
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{font-size:10pt}
+body{background:#fff;font-size:10pt;line-height:1.5}
+.topbar,.sidebar,.mobile-nav,#print-btn,#app-link,.photo-slot:not(.has-photo){display:none!important}
+.layout{display:block;max-width:none}
+main{margin:0;padding:0;box-shadow:none;border-radius:0;background:#fff}
+*{box-shadow:none!important;text-shadow:none!important}
+.tc{filter:none!important}
+.tc.hi{transform:none}
+
+/* Εξώφυλλο: δική του σελίδα */
+.cover{page:cover;margin:0;min-height:297mm;height:297mm;border-radius:0;break-after:page;break-inside:avoid;padding:20mm}
+.cover::before{inset:9mm}.cover::after{inset:11.5mm}
+.cover h1{font-size:68pt}
+
+/* Κεφάλαια */
+.chapter{padding-top:9mm;break-before:auto}
+.chapter.toc{padding-top:0}
+.chapter.newpage{break-before:page;padding-top:0}
+h2{font-size:21pt;break-after:avoid;margin-top:0}
+h3{font-size:13pt;break-after:avoid;margin-top:1.3em}
+h4{break-after:avoid}
+h2,h3,h4{break-inside:avoid}
+p,li{orphans:3;widows:3}
+figure,table,.callout,.combo,.special,.ex,.box,details.faq,.hand,svg,tr{break-inside:avoid}
+figure>svg,.diagram{max-height:125mm;width:auto;max-width:100%}
+.steps li,.combo{break-inside:avoid}
+.chapter>.lead+*{break-before:avoid}
+
+/* Συνδυασμοί: δύο στήλες για οικονομία χώρου */
+.combo{margin:.7em 0;padding:10px 12px}
+
+/* Σύνδεσμοι: URL μόνο στους εξωτερικούς */
+a{color:inherit;text-decoration:none}
+a[href^="http"]{color:var(--jade);text-decoration:underline}
+a[href^="http"]::after{content:" (" attr(href) ")";font-size:8pt;color:#555;word-break:break-all}
+a[href^="#"]::after{content:none}
+
+/* FAQ ανοιχτές */
+details.faq .a{display:block}
+details.faq summary::before{content:"•"}
+
+/* Γρήγορη αναφορά: μία σελίδα */
+.cheatsheet{break-after:page}
+.cheatsheet .cheat{gap:12px 16px}
+.cheatsheet .box{padding:10px 12px}
+.cheatsheet .mini,.cheatsheet table{font-size:10pt;line-height:1.45}
+.cheatsheet th,.cheatsheet td{padding:.4em .55em}
+.cheatsheet .box h4{font-size:11pt;margin-bottom:.4em}
+.cheatsheet .hand{--cw:52px}
+.cheatsheet .mini li{margin:.3em 0}
+
+.toc ol{columns:2}
+.scroll{overflow:visible}
+
+/* Μην μένει παράγραφος-εισαγωγή μόνη στο τέλος σελίδας */
+p:has(+ :is(.hand,.ex,figure,table,.scroll,.combo,ol,ul,.callout,.special)){break-after:avoid}
+ol.steps>li{margin:.4em 0}
+.cheatsheet .cheat{align-items:start}

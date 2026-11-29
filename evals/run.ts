@@ -205,7 +205,11 @@ async function main() {
     // Recompute the metrics of an existing report with the current scoring code, without calling a model.
     const old = JSON.parse(fs.readFileSync(path.resolve(rescore), "utf8")) as { model: string; provider: Provider; level: Level; rows: Row[] };
     const byId = new Map(loadCases().map((c) => [c.id, c]));
-    const rows = old.rows.map((r) => ({ ...r, metrics: scoreCase(byId.get(r.id)!, r.grade, r.metrics.schemaFirstTry) }));
+    // Expected answers and source come from the current case files, so case fixes show in the report.
+    const rows = old.rows.map((r) => {
+      const c = byId.get(r.id)!;
+      return { ...r, expected: c.expected, source: c.source, metrics: scoreCase(c, r.grade, r.metrics.schemaFirstTry) };
+    });
     const base = path.resolve(rescore).replace(/\.json$/, "");
     fs.writeFileSync(`${base}.md`, report(old.model, old.provider, old.level, rows));
     fs.writeFileSync(`${base}.json`, JSON.stringify({ ...old, summary: summarize(rows), rows }, null, 2));

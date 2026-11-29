@@ -52,7 +52,8 @@
   "expected": {
     "best_action": "αριστερά: 2, partner: DRG, δεξιά: 3",
     "acceptable_actions": [
-      "αριστερά: 3, partner: DRG, δεξιά: 2"
+      "αριστερά: 3, partner: DRG, δεξιά: 2",
+      "αριστερά: 2, partner: DOG, δεξιά: 3"
     ],
     "must_cite": [
       "PS-02",

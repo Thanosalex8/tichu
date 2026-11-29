@@ -20,6 +20,7 @@ describe("eval helpers", () => {
     expect(canon("tichu", { call: false })).toBe("no_call");
     expect(canon("tichu", "true")).toBe("call");
     expect(canon("tichu", "Δηλώνεις Tichu: false")).toBe("no_call");
+    for (const s of ["not call", "Not call", "do not call", "not to call"]) expect(canon("tichu", s)).toBe("no_call");
   });
   it("normalises passing answers", () => {
     const a = canon("passing", { left: "2", partner: "DRG", right: "3" });
@@ -52,6 +53,11 @@ describe("eval helpers", () => {
     const m = scoreCase(base, grade({ mistake_type: "hurt_partner" }), true);
     expect(m.gradingAgreement).toBe(false);
     expect(m.possibleAmbiguity).toBe(false);
+  });
+  it("counts a sub-item citation for its parent rule", () => {
+    const c = { ...base, expected: { ...base.expected, must_cite: ["SP-05", "PS-03", "BM-02"] } };
+    expect(scoreCase(c, grade({ rules_applied: ["SP-05.1", "ps-03α", "BM-02"] }), true).citationRecall).toBe(1);
+    expect(scoreCase(c, grade({ rules_applied: ["SP-04", "PS-06"] }), true).citationRecall).toBe(0);
   });
   it("handles out-of-playbook cases", () => {
     const oop = { ...base, expected: { ...base.expected, best_action: "n/a", covered_by_playbook: false, must_cite: [] } };

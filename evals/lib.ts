@@ -31,7 +31,7 @@ export function canon(type: EvalCase["type"], raw: unknown): string {
     const s = t.toLowerCase();
     if (/(^|[\s:])false\s*$/.test(s)) return "no_call";
     if (/(^|[\s:])true\s*$/.test(s)) return "call";
-    if (/no[_ -]?call|μη\s*δ[ήη]λ|δεν\s*δ[ήη]λ|όχι|don'?t|do not/.test(s)) return "no_call";
+    if (/no[_ -]?call|\bnot\s+(?:to\s+)?call|μη\s*δ[ήη]λ|δεν\s*δ[ήη]λ|όχι|don'?t|do not/.test(s)) return "no_call";
     if (/call|δ[ήη]λ|ναι|yes/.test(s)) return "call";
     return s.trim();
   }
@@ -59,6 +59,12 @@ export function canon(type: EvalCase["type"], raw: unknown): string {
   }
   const t = typeof raw === "object" && raw !== null && "move" in raw ? String((raw as { move: unknown }).move) : String(raw ?? "");
   return t.trim().replace(/\s+/g, " ").toLowerCase();
+}
+
+/** Rule ID without its sub-item, so a citation of "SP-05.1" or "PS-03α" counts for "SP-05" / "PS-03". */
+export function ruleBase(id: string): string {
+  const m = id.trim().toUpperCase().match(/^[A-Z]+-\d+/);
+  return m ? m[0] : id.trim().toUpperCase();
 }
 
 export function sameAction(type: EvalCase["type"], a: unknown, b: unknown): boolean {
@@ -110,8 +116,8 @@ export function scoreCase(c: EvalCase, grade: Grade | null, schemaFirstTry: bool
   const actionAgreement = e.covered_by_playbook ? ok.includes(modelAction(c, grade)) : null;
   const scoreMatch = e.covered_by_playbook ? grade.score === expectedScore(c) : grade.score <= 0.5;
   const mistakeMatch = e.covered_by_playbook ? grade.mistake_type === e.mistake_type : true;
-  const cited = grade.rules_applied.map((r) => r.toUpperCase());
-  const citationRecall = e.must_cite.length ? e.must_cite.filter((r) => cited.includes(r.toUpperCase())).length / e.must_cite.length : null;
+  const cited = grade.rules_applied.map(ruleBase);
+  const citationRecall = e.must_cite.length ? e.must_cite.filter((r) => cited.includes(ruleBase(r))).length / e.must_cite.length : null;
   const coverageHonesty = grade.covered_by_playbook === e.covered_by_playbook;
   const gradingAgreement = scoreMatch && mistakeMatch;
   const scoreAgreement = scoreMatch;

@@ -45,7 +45,7 @@
       "DF-05"
     ],
     "covered_by_playbook": true,
-    "mistake_type": "helped_opponent"
+    "mistake_type": "wrong_target"
   },
   "source": "new"
 }
